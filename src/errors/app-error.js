@@ -27,3 +27,38 @@ export class ConfigurationError extends AppError {
     super(message, { ...options, code: 'CONFIGURATION_ERROR', status: 500 });
   }
 }
+
+/** Datos de entrada que no cumplen las reglas de validación. */
+export class ValidationError extends AppError {
+  constructor(message, options = {}) {
+    super(message, { ...options, code: 'VALIDATION_ERROR', status: 400 });
+  }
+}
+
+/** El recurso solicitado no existe. */
+export class NotFoundError extends AppError {
+  constructor(message, options = {}) {
+    super(message, { ...options, code: 'NOT_FOUND', status: 404 });
+  }
+}
+
+/** La operación viola una restricción de integridad del almacenamiento (clave duplicada, CHECK, NOT NULL). */
+export class DataIntegrityError extends AppError {
+  constructor(message, options = {}) {
+    super(message, { ...options, code: 'DATA_INTEGRITY_ERROR', status: 409 });
+  }
+}
+
+/** El almacenamiento no pudo completar la operación (solo lectura, ocupado, E/S, archivo dañado). */
+export class PersistenceError extends AppError {
+  constructor(message, options = {}) {
+    super(message, { ...options, code: 'PERSISTENCE_ERROR', status: 500 });
+  }
+}
+
+/** Un método de un contrato abstracto no fue implementado por la clase concreta. */
+export class NotImplementedError extends AppError {
+  constructor(message, options = {}) {
+    super(message, { ...options, code: 'NOT_IMPLEMENTED', status: 500 });
+  }
+}

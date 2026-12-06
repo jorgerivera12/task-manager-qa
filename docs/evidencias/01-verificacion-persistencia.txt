@@ -1,0 +1,109 @@
+# Evidencia 01 — Verificación de la capa de persistencia (Etapa 4)
+# Fecha: 2026-12-06T11:41:59-05:00 | Node v24.23.0 | SQLite 3.54.1
+# Verificación previa a la automatización: no sustituye la ejecución formal de los casos de prueba.
+
+## 1. Inspección estática
+
+$ grep -rn "node:sqlite" src/        # debe aparecer solo en src/infrastructure/persistence/sqlite/
+src/infrastructure/persistence/sqlite/database.js:10:import { DatabaseSync } from 'node:sqlite';
+src/infrastructure/persistence/sqlite/sqlite-error.mapper.js:2: * Traducción de errores de SQLite (node:sqlite) a errores de aplicación.
+src/infrastructure/persistence/sqlite/sqlite-error.mapper.js:35: * Indica si el error proviene de node:sqlite.
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:4: * Adapta la API síncrona de node:sqlite (DatabaseSync) al contrato asíncrono del repositorio:
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:26:  /** @type {import('node:sqlite').DatabaseSync} */
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:29:  /** @type {Record<keyof typeof SQL, import('node:sqlite').StatementSync>} */
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:33:   * @param {import('node:sqlite').DatabaseSync} db Conexión abierta con el esquema aplicado.
+
+$ grep -rlE "\b(SELECT|INSERT|UPDATE|DELETE FROM|CREATE TABLE|PRAGMA)\b" src/ | grep -v 'src/infrastructure/persistence/sqlite/'   # SQL fuera del adaptador
+(sin resultados)
+
+$ grep -rn "infrastructure/" src/ --include=*.js | grep -v '^src/infrastructure/'   # importaciones de infraestructura desde otras capas
+(sin resultados)
+
+$ grep -rn '${' src/infrastructure/persistence/sqlite/   # interpolaciones dentro de sentencias SQL
+src/infrastructure/persistence/sqlite/database.js:75:    db.exec(`PRAGMA user_version = ${SCHEMA_VERSION};`);
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:16:  insert: `INSERT INTO tasks (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:18:  findAll: `SELECT ${COLUMNS} FROM tasks ORDER BY created_at, rowid`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:19:  findAllByStatus: `SELECT ${COLUMNS} FROM tasks WHERE status = ? ORDER BY created_at, rowid`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:20:  findById: `SELECT ${COLUMNS} FROM tasks WHERE id = ?`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:21:  updateStatus: `UPDATE tasks SET status = ?, updated_at = ? WHERE id = ? RETURNING ${COLUMNS}`,
+# Interpretación: las únicas interpolaciones insertan constantes del código (COLUMNS, lista fija de
+# columnas; SCHEMA_VERSION, entero constante). Ningún valor recibido como dato se concatena al SQL;
+# todos los datos se pasan como parámetros '?' de sentencias preparadas:
+
+$ grep -n "?" src/infrastructure/persistence/sqlite/sqlite-task.repository.js | grep -E "^\s*[0-9]+:\s+(insert|findAllByStatus|findById|updateStatus|delete):"
+16:  insert: `INSERT INTO tasks (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
+19:  findAllByStatus: `SELECT ${COLUMNS} FROM tasks WHERE status = ? ORDER BY created_at, rowid`,
+20:  findById: `SELECT ${COLUMNS} FROM tasks WHERE id = ?`,
+21:  updateStatus: `UPDATE tasks SET status = ?, updated_at = ? WHERE id = ? RETURNING ${COLUMNS}`,
+22:  delete: 'DELETE FROM tasks WHERE id = ?',
+
+## 2. Verificación funcional (SQLite :memory: y archivos temporales; data/tasks.db no se utiliza)
+
+$ node verificar-persistencia.mjs <proyecto>
+[01] Proveedores registrados en la factory
+     ["sqlite"]
+[02] Instanciar TaskRepository directamente
+     TypeError [undefined] "TaskRepository es un contrato abstracto y no puede instanciarse directamente." | causa: n/a
+[03] assertTaskRepository({ create() {} })
+     TypeError [undefined] "El repositorio no implementa el contrato TaskRepository. Faltan: findAll, findById, updateStatus, delete, close." | causa: n/a
+[04] Factory con DB_PROVIDER=postgres
+     ConfigurationError [CONFIGURATION_ERROR] "Proveedor de persistencia no soportado: "postgres". Disponibles: sqlite." | causa: n/a
+[05] Repositorio creado por la factory
+     SqliteTaskRepository | extiende TaskRepository: true
+[06] create(A)
+     {"id":"a","title":"Tarea A","description":null,"status":"pending","createdAt":"2026-12-06T12:00:00.000Z","updatedAt":"2026-12-06T12:00:00.000Z"}
+[07] findAll() — orden de creación (A y B con la misma fecha)
+     ["a","b","c"]
+[08] updateStatus(b, completed)
+     {"id":"b","title":"Tarea B","description":null,"status":"completed","createdAt":"2026-12-06T12:00:00.000Z","updatedAt":"2026-12-06T12:05:00.000Z"}
+[09] findAll({ status: completed })
+     ["b"]
+[10] findById(a)
+     {"id":"a","title":"Tarea A","description":null,"status":"pending","createdAt":"2026-12-06T12:00:00.000Z","updatedAt":"2026-12-06T12:00:00.000Z"}
+[11] findById(inexistente)
+     null
+[12] updateStatus(inexistente, completed)
+     null
+[13] Modificar el objeto devuelto no altera lo almacenado
+     Tarea A
+[14] delete(a)
+     true
+[15] delete(a) de nuevo
+     false
+[16] Texto con sintaxis SQL se guarda literal
+     OK "x'); DROP TABLE tasks;--"
+[17] Tabla intacta tras el texto con SQL
+     ["b","sql","c"]
+[18] create con estado inválido (CHECK)
+     DataIntegrityError [DATA_INTEGRITY_ERROR] "La operación viola una restricción de integridad de los datos." | causa: ERR_SQLITE_ERROR errcode=275
+[19] create con id duplicado (PRIMARY KEY)
+     DataIntegrityError [DATA_INTEGRITY_ERROR] "La operación viola una restricción de integridad de los datos." | causa: ERR_SQLITE_ERROR errcode=1555
+[20] create con título solo espacios (CHECK)
+     DataIntegrityError [DATA_INTEGRITY_ERROR] "La operación viola una restricción de integridad de los datos." | causa: ERR_SQLITE_ERROR errcode=275
+[21] create con título NULL (NOT NULL)
+     DataIntegrityError [DATA_INTEGRITY_ERROR] "La operación viola una restricción de integridad de los datos." | causa: ERR_SQLITE_ERROR errcode=1299
+[22] create con updatedAt < createdAt (CHECK)
+     DataIntegrityError [DATA_INTEGRITY_ERROR] "La operación viola una restricción de integridad de los datos." | causa: ERR_SQLITE_ERROR errcode=275
+[23] close() dos veces (idempotente)
+     OK undefined
+[24] Archivo creado (directorio intermedio incluido)
+     true | user_version=1 | journal_mode=wal
+[25] Restricción CHECK de estados en el esquema
+     'pending', 'in_progress', 'completed'
+[26] TASK_STATUSES en la aplicación
+     ["pending","in_progress","completed"]
+[27] Reabrir: registro confirmado conservado
+     ["p1"]
+[28] Escritura sobre archivo de solo lectura
+     PersistenceError [PERSISTENCE_ERROR] "La base de datos no admite operaciones de escritura." | causa: ERR_SQLITE_ERROR errcode=8
+[29] Lectura sobre archivo de solo lectura
+     ["p1"]
+[30] Abrir un archivo dañado
+     PersistenceError [PERSISTENCE_ERROR] "El archivo de la base de datos está dañado o no tiene un formato válido." | causa: ERR_SQLITE_ERROR errcode=26
+[31] SHA-256 del archivo dañado antes/después
+     idéntico (fff44f0f7311a5c3…)
+[32] Archivos en el directorio temporal
+     ["corrupta.db","sub"]
+
+$ ls data/   # la verificación no crea la base de datos de la aplicación
+.gitkeep
