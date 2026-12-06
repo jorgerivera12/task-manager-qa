@@ -61,6 +61,26 @@ Al iniciar, la aplicación crea `data/tasks.db` y su esquema si no existen. El s
 
 Para desarrollo, `npm run dev` reinicia el servidor al modificar el código.
 
+## Pruebas
+
+```bash
+npm test               # ejecuta la suite completa
+npm run test:coverage  # suite completa con el reporte de cobertura (coverage/)
+npm run test:report    # suite, cobertura e informe JSON (reports/jest-results.json)
+npm run metrics        # calcula las métricas de los criterios a partir del informe JSON
+```
+
+Las pruebas usan SQLite en memoria o archivos temporales: nunca crean ni modifican `data/tasks.db`. El caso CP-13 provoca un fallo de escritura quitando el permiso del archivo, por lo que debe ejecutarse con un usuario sin privilegios; como `root` se omite y se informa como no ejecutado.
+
+| Directorio | Contenido |
+|---|---|
+| `tests/catalog/` | Casos del catálogo CP-01 a CP-13 (API y recuperación). |
+| `tests/contracts/` | Suite de contrato del repositorio, ejecutada con SQLite y con un repositorio en memoria (VA-01, VA-02). |
+| `tests/unit/` | Servicio con dobles, configuración, factory y traducción de errores (VA-03, VA-06, VF-01). |
+| `tests/integration/` | Repositorio alternativo inyectado, base dañada y restricciones del esquema (VA-04, VF-02, VF-03). |
+| `tests/architecture/` | Inspección automatizada de las dependencias entre capas (VA-05, VA-06). |
+| `tests/support/` | Repositorio en memoria, composición para pruebas y utilidades de archivos temporales. |
+
 ## API
 
 Todas las rutas reciben y devuelven JSON.
@@ -132,6 +152,7 @@ La lógica de negocio depende del contrato `TaskRepository` y no del motor de ba
 | [docs/arquitectura.md](docs/arquitectura.md) | Capas, reglas de dependencia, patrones (Repository, Adapter, Factory, DI), contrato del repositorio y persistencia SQLite. |
 | [docs/plan-pruebas.md](docs/plan-pruebas.md) | Plan de pruebas (ISO/IEC/IEEE 29119-3): objetivo, alcance, ambiente, estrategia, riesgos, roles y criterios. |
 | [docs/casos-prueba.md](docs/casos-prueba.md) | Especificación de los 13 casos del catálogo y de las verificaciones arquitectónicas y de fiabilidad. |
+| [docs/defectos.md](docs/defectos.md) | Registro de defectos: severidad, causa, corrección, estado y evidencias. |
 | [docs/evidencias/](docs/evidencias/) | Salidas reales de las verificaciones y ejecuciones. |
 
 ## Estado del proyecto

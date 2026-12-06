@@ -1,0 +1,2238 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 1,
+  "numPassedTestSuites": 11,
+  "numPassedTests": 113,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 12,
+  "numTotalTests": 114,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1796576844919,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 17,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) aplica los valores por defecto",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aplica los valores por defecto",
+          "startAt": 1796576845757
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) usa una base en memoria en NODE_ENV=test cuando no se define DB_PATH",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "usa una base en memoria en NODE_ENV=test cuando no se define DB_PATH",
+          "startAt": 1796576845776
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) resuelve rutas relativas desde la raíz del proyecto y conserva las absolutas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "resuelve rutas relativas desde la raíz del proyecto y conserva las absolutas",
+          "startAt": 1796576845778
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) normaliza los valores y devuelve una configuración inmutable",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "normaliza los valores y devuelve una configuración inmutable",
+          "startAt": 1796576845780
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 13,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) lanza ConfigurationError: PORT no numérico",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: PORT no numérico",
+          "startAt": 1796576845786
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) lanza ConfigurationError: PORT 0",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: PORT 0",
+          "startAt": 1796576845799
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) lanza ConfigurationError: PORT fuera de rango",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: PORT fuera de rango",
+          "startAt": 1796576845801
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) lanza ConfigurationError: PORT decimal",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: PORT decimal",
+          "startAt": 1796576845806
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Configuración (loadConfig)"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Configuración (loadConfig) lanza ConfigurationError: NODE_ENV desconocido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: NODE_ENV desconocido",
+          "startAt": 1796576845809
+        }
+      ],
+      "endTime": 1796576845853,
+      "message": "",
+      "name": "<proyecto>/tests/unit/env.test.js",
+      "startTime": 1796576845309,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 19,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba construye la tarea con el identificador y el reloj inyectados y la guarda en el repositorio en memoria",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "construye la tarea con el identificador y el reloj inyectados y la guarda en el repositorio en memoria",
+          "startAt": 1796576845769
+        },
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba actualiza el estado con la fecha del reloj inyectado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "actualiza el estado con la fecha del reloj inyectado",
+          "startAt": 1796576845790
+        },
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba traslada los filtros validados al repositorio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "traslada los filtros validados al repositorio",
+          "startAt": 1796576845797
+        },
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba no llama al repositorio si la validación falla",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no llama al repositorio si la validación falla",
+          "startAt": 1796576845801
+        },
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba lanza NotFoundError cuando el repositorio devuelve null o false",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza NotFoundError cuando el repositorio devuelve null o false",
+          "startAt": 1796576845806
+        },
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba propaga sin alterar un PersistenceError del repositorio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "propaga sin alterar un PersistenceError del repositorio",
+          "startAt": 1796576845809
+        },
+        {
+          "ancestorTitles": [
+            "VA-03 — TaskService con dobles de prueba"
+          ],
+          "duration": 16,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-03 — TaskService con dobles de prueba rechaza en el constructor un objeto que no implementa el contrato",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza en el constructor un objeto que no implementa el contrato",
+          "startAt": 1796576845812
+        }
+      ],
+      "endTime": 1796576845868,
+      "message": "",
+      "name": "<proyecto>/tests/unit/task.service.test.js",
+      "startTime": 1796576845328,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 15,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 275 (CONSTRAINT_CHECK) produce DataIntegrityError",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 275 (CONSTRAINT_CHECK) produce DataIntegrityError",
+          "startAt": 1796576845872
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 1555 (CONSTRAINT_PRIMARYKEY) produce DataIntegrityError",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 1555 (CONSTRAINT_PRIMARYKEY) produce DataIntegrityError",
+          "startAt": 1796576845888
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 1299 (CONSTRAINT_NOTNULL) produce DataIntegrityError",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 1299 (CONSTRAINT_NOTNULL) produce DataIntegrityError",
+          "startAt": 1796576845892
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 8 (READONLY) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 8 (READONLY) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845895
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 5 (BUSY) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 5 (BUSY) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845898
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 6 (LOCKED) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 6 (LOCKED) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845904
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 10 (IOERR) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 10 (IOERR) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845906
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 13 (FULL) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 13 (FULL) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845908
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 14 (CANTOPEN) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 14 (CANTOPEN) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845910
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 11 (CORRUPT) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 11 (CORRUPT) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845914
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor el código 26 (NOTADB) produce PersistenceError con un mensaje propio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el código 26 (NOTADB) produce PersistenceError con un mensaje propio",
+          "startAt": 1796576845917
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor un error ajeno al motor produce PersistenceError con el mensaje genérico",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un error ajeno al motor produce PersistenceError con el mensaje genérico",
+          "startAt": 1796576845919
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor un AppError se devuelve sin cambios",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un AppError se devuelve sin cambios",
+          "startAt": 1796576845920
+        },
+        {
+          "ancestorTitles": [
+            "VF-01 — Traducción de errores del motor"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-01 — Traducción de errores del motor reconoce un error real de node:sqlite",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reconoce un error real de node:sqlite",
+          "startAt": 1796576845922
+        }
+      ],
+      "endTime": 1796576845964,
+      "message": "",
+      "name": "<proyecto>/tests/unit/sqlite-error.mapper.test.js",
+      "startTime": 1796576845405,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 16,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios registra únicamente el proveedor sqlite",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "registra únicamente el proveedor sqlite",
+          "startAt": 1796576845873
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios devuelve un SqliteTaskRepository para DB_PROVIDER=sqlite",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "devuelve un SqliteTaskRepository para DB_PROVIDER=sqlite",
+          "startAt": 1796576845890
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios lanza ConfigurationError: proveedor no registrado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: proveedor no registrado",
+          "startAt": 1796576845898
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios lanza ConfigurationError: proveedor ausente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: proveedor ausente",
+          "startAt": 1796576845900
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios lanza ConfigurationError: sin configuración",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: sin configuración",
+          "startAt": 1796576845901
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios lanza ConfigurationError: nombre heredado de Object.prototype",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lanza ConfigurationError: nombre heredado de Object.prototype",
+          "startAt": 1796576845903
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios acepta un registro alternativo de proveedores (extensibilidad)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "acepta un registro alternativo de proveedores (extensibilidad)",
+          "startAt": 1796576845907
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Factory de repositorios"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Factory de repositorios rechaza un proveedor que devuelve una implementación incompleta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza un proveedor que devuelve una implementación incompleta",
+          "startAt": 1796576845910
+        }
+      ],
+      "endTime": 1796576845963,
+      "message": "",
+      "name": "<proyecto>/tests/unit/repository.factory.test.js",
+      "startTime": 1796576845376,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-05 — Reglas de dependencia entre capas"
+          ],
+          "duration": 16,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-05 — Reglas de dependencia entre capas la inspección encuentra los módulos de todas las capas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "la inspección encuentra los módulos de todas las capas",
+          "startAt": 1796576845922
+        },
+        {
+          "ancestorTitles": [
+            "VA-05 — Reglas de dependencia entre capas"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-05 — Reglas de dependencia entre capas node:sqlite solo se importa dentro de la capa SQLite",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "node:sqlite solo se importa dentro de la capa SQLite",
+          "startAt": 1796576845939
+        },
+        {
+          "ancestorTitles": [
+            "VA-05 — Reglas de dependencia entre capas"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-05 — Reglas de dependencia entre capas las sentencias SQL solo aparecen dentro de la capa SQLite",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "las sentencias SQL solo aparecen dentro de la capa SQLite",
+          "startAt": 1796576845944
+        },
+        {
+          "ancestorTitles": [
+            "VA-05 — Reglas de dependencia entre capas"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-05 — Reglas de dependencia entre capas fuera de la infraestructura, solo container.js la importa, y únicamente a través de la factory",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "fuera de la infraestructura, solo container.js la importa, y únicamente a través de la factory",
+          "startAt": 1796576845947
+        },
+        {
+          "ancestorTitles": [
+            "VA-05 — Reglas de dependencia entre capas"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-05 — Reglas de dependencia entre capas el servicio solo depende de contratos, constantes, errores, validadores y módulos nativos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el servicio solo depende de contratos, constantes, errores, validadores y módulos nativos",
+          "startAt": 1796576845949
+        },
+        {
+          "ancestorTitles": [
+            "VA-06 — Punto único de composición"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-06 — Punto único de composición createTaskRepository solo se referencia en container.js fuera de la infraestructura",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "createTaskRepository solo se referencia en container.js fuera de la infraestructura",
+          "startAt": 1796576845951
+        }
+      ],
+      "endTime": 1796576845992,
+      "message": "",
+      "name": "<proyecto>/tests/architecture/dependencies.test.js",
+      "startTime": 1796576845417,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 40,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-01 supera assertTaskRepository y el contrato abstracto no se puede instanciar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-01 supera assertTaskRepository y el contrato abstracto no se puede instanciar",
+          "startAt": 1796576845894
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-02 create devuelve la tarea almacenada con los mismos valores",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-02 create devuelve la tarea almacenada con los mismos valores",
+          "startAt": 1796576845936
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-03 findAll devuelve [] sin datos y respeta el orden de creación aunque coincida createdAt",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-03 findAll devuelve [] sin datos y respeta el orden de creación aunque coincida createdAt",
+          "startAt": 1796576845942
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-04 findAll({ status }) devuelve solo las tareas con ese estado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-04 findAll({ status }) devuelve solo las tareas con ese estado",
+          "startAt": 1796576845948
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-05 findById devuelve la tarea o null si no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-05 findById devuelve la tarea o null si no existe",
+          "startAt": 1796576845952
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-06 updateStatus devuelve la tarea actualizada o null si no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-06 updateStatus devuelve la tarea actualizada o null si no existe",
+          "startAt": 1796576845956
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-07 delete devuelve true si la tarea existía y false si no",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-07 delete devuelve true si la tarea existía y false si no",
+          "startAt": 1796576845961
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-08 modificar un objeto devuelto no altera lo almacenado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-08 modificar un objeto devuelto no altera lo almacenado",
+          "startAt": 1796576845965
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-09 create con un identificador existente lanza DataIntegrityError",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-09 create con un identificador existente lanza DataIntegrityError",
+          "startAt": 1796576845969
+        },
+        {
+          "ancestorTitles": [
+            "VA-01 — Contrato con SqliteTaskRepository (:memory:)",
+            "Contrato TaskRepository: SqliteTaskRepository"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-01 — Contrato con SqliteTaskRepository (:memory:) Contrato TaskRepository: SqliteTaskRepository CT-10 close es idempotente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-10 close es idempotente",
+          "startAt": 1796576845973
+        }
+      ],
+      "endTime": 1796576846018,
+      "message": "",
+      "name": "<proyecto>/tests/contracts/sqlite-task.repository.contract.test.js",
+      "startTime": 1796576845389,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VF-02 — Base de datos dañada"
+          ],
+          "duration": 26,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-02 — Base de datos dañada la factory y la composición fallan con PersistenceError sin modificar el archivo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "la factory y la composición fallan con PersistenceError sin modificar el archivo",
+          "startAt": 1796576846101
+        }
+      ],
+      "endTime": 1796576846166,
+      "message": "",
+      "name": "<proyecto>/tests/integration/corrupt-database.test.js",
+      "startTime": 1796576845345,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-01 supera assertTaskRepository y el contrato abstracto no se puede instanciar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-01 supera assertTaskRepository y el contrato abstracto no se puede instanciar",
+          "startAt": 1796576846133
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-02 create devuelve la tarea almacenada con los mismos valores",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-02 create devuelve la tarea almacenada con los mismos valores",
+          "startAt": 1796576846146
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-03 findAll devuelve [] sin datos y respeta el orden de creación aunque coincida createdAt",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-03 findAll devuelve [] sin datos y respeta el orden de creación aunque coincida createdAt",
+          "startAt": 1796576846151
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-04 findAll({ status }) devuelve solo las tareas con ese estado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-04 findAll({ status }) devuelve solo las tareas con ese estado",
+          "startAt": 1796576846153
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-05 findById devuelve la tarea o null si no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-05 findById devuelve la tarea o null si no existe",
+          "startAt": 1796576846156
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-06 updateStatus devuelve la tarea actualizada o null si no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-06 updateStatus devuelve la tarea actualizada o null si no existe",
+          "startAt": 1796576846158
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-07 delete devuelve true si la tarea existía y false si no",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-07 delete devuelve true si la tarea existía y false si no",
+          "startAt": 1796576846161
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-08 modificar un objeto devuelto no altera lo almacenado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-08 modificar un objeto devuelto no altera lo almacenado",
+          "startAt": 1796576846163
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-09 create con un identificador existente lanza DataIntegrityError",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-09 create con un identificador existente lanza DataIntegrityError",
+          "startAt": 1796576846164
+        },
+        {
+          "ancestorTitles": [
+            "VA-02 — Contrato con InMemoryTaskRepository",
+            "Contrato TaskRepository: InMemoryTaskRepository"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-02 — Contrato con InMemoryTaskRepository Contrato TaskRepository: InMemoryTaskRepository CT-10 close es idempotente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CT-10 close es idempotente",
+          "startAt": 1796576846166
+        }
+      ],
+      "endTime": 1796576846202,
+      "message": "",
+      "name": "<proyecto>/tests/contracts/in-memory-task.repository.contract.test.js",
+      "startTime": 1796576845899,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VA-04 — API con un repositorio en memoria inyectado"
+          ],
+          "duration": 119,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VA-04 — API con un repositorio en memoria inyectado ejecuta el ciclo completo de una tarea y no invoca la factory",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 11,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "ejecuta el ciclo completo de una tarea y no invoca la factory",
+          "startAt": 1796576846206
+        }
+      ],
+      "endTime": 1796576846377,
+      "message": "",
+      "name": "<proyecto>/tests/integration/alternative-repository.test.js",
+      "startTime": 1796576845345,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 15,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con estado inválido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con estado inválido",
+          "startAt": 1796576846263
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con título nulo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con título nulo",
+          "startAt": 1796576846279
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con título de 2 caracteres sin espacios laterales",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con título de 2 caracteres sin espacios laterales",
+          "startAt": 1796576846281
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con título de 101 caracteres",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con título de 101 caracteres",
+          "startAt": 1796576846284
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con descripción de 501 caracteres",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con descripción de 501 caracteres",
+          "startAt": 1796576846286
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con updated_at anterior a created_at",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con updated_at anterior a created_at",
+          "startAt": 1796576846288
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema rechaza una inserción directa con identificador duplicado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza una inserción directa con identificador duplicado",
+          "startAt": 1796576846290
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema acepta los tres valores de TASK_STATUSES",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "acepta los tres valores de TASK_STATUSES",
+          "startAt": 1796576846293
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema la lista de estados del CHECK coincide con TASK_STATUSES",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "la lista de estados del CHECK coincide con TASK_STATUSES",
+          "startAt": 1796576846294
+        },
+        {
+          "ancestorTitles": [
+            "VF-03 — Restricciones del esquema"
+          ],
+          "duration": 106,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "VF-03 — Restricciones del esquema un título con sintaxis SQL se almacena de forma literal y la tabla permanece intacta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un título con sintaxis SQL se almacena de forma literal y la tabla permanece intacta",
+          "startAt": 1796576846297
+        }
+      ],
+      "endTime": 1796576846451,
+      "message": "",
+      "name": "<proyecto>/tests/integration/schema-constraints.test.js",
+      "startTime": 1796576845398,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "CP-11 — Recuperación tras un reinicio"
+          ],
+          "duration": 170,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-11 — Recuperación tras un reinicio conserva exactamente las tareas confirmadas antes del cierre",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "conserva exactamente las tareas confirmadas antes del cierre",
+          "startAt": 1796576846215
+        },
+        {
+          "ancestorTitles": [
+            "CP-12 — Recuperación tras una interrupción abrupta con una transacción abierta"
+          ],
+          "duration": 112,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-12 — Recuperación tras una interrupción abrupta con una transacción abierta descarta los cambios no confirmados y la base sigue operativa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "descarta los cambios no confirmados y la base sigue operativa",
+          "startAt": 1796576846386
+        },
+        {
+          "ancestorTitles": [
+            "CP-13 — Fallo de escritura controlado"
+          ],
+          "duration": 51,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": 500,
+                "expected": 201,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 201\nReceived: 500",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 201\nReceived: 500\n    at Object.<anonymous> (<proyecto>/tests/catalog/recovery.test.js:138:28)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-13 — Fallo de escritura controlado rechaza las escrituras con 500 PERSISTENCE_ERROR, conserva los datos y se recupera",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 11,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "rechaza las escrituras con 500 PERSISTENCE_ERROR, conserva los datos y se recupera",
+          "startAt": 1796576846498
+        }
+      ],
+      "endTime": 1796576846623,
+      "message": "  ● CP-13 — Fallo de escritura controlado › rechaza las escrituras con 500 PERSISTENCE_ERROR, conserva los datos y se recupera\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 201\n    Received: 500\n\n      136 |     const restored = await openApp();\n      137 |     const created = await restored.api.post('/api/tasks').send({ title: 'Escritura recuperada' });\n    > 138 |     expect(created.status).toBe(201);\n          |                            ^\n      139 |   });\n      140 | });\n      141 |\n\n      at Object.<anonymous> (tests/catalog/recovery.test.js:138:28)\n",
+      "name": "<proyecto>/tests/catalog/recovery.test.js",
+      "startTime": 1796576845360,
+      "status": "failed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "CP-01 — Crear una tarea válida"
+          ],
+          "duration": 116,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-01 — Crear una tarea válida crea una tarea con título y descripción y la devuelve en una consulta posterior",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "crea una tarea con título y descripción y la devuelve en una consulta posterior",
+          "startAt": 1796576846187
+        },
+        {
+          "ancestorTitles": [
+            "CP-01 — Crear una tarea válida"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-01 — Crear una tarea válida elimina los espacios laterales del título y usa null cuando se omite la descripción",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "elimina los espacios laterales del título y usa null cuando se omite la descripción",
+          "startAt": 1796576846304
+        },
+        {
+          "ancestorTitles": [
+            "CP-02 — Listar tareas con y sin filtro"
+          ],
+          "duration": 54,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-02 — Listar tareas con y sin filtro devuelve una lista vacía, luego todas en orden de creación y filtra por cada estado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 13,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "devuelve una lista vacía, luego todas en orden de creación y filtra por cada estado",
+          "startAt": 1796576846317
+        },
+        {
+          "ancestorTitles": [
+            "CP-03 — Consultar una tarea por identificador"
+          ],
+          "duration": 15,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-03 — Consultar una tarea por identificador devuelve exactamente la tarea solicitada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "devuelve exactamente la tarea solicitada",
+          "startAt": 1796576846371
+        },
+        {
+          "ancestorTitles": [
+            "CP-04 — Actualizar el estado"
+          ],
+          "duration": 29,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-04 — Actualizar el estado recorre pending → in_progress → completed → pending y persiste cada cambio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 19,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "recorre pending → in_progress → completed → pending y persiste cada cambio",
+          "startAt": 1796576846386
+        },
+        {
+          "ancestorTitles": [
+            "CP-05 — Eliminar una tarea"
+          ],
+          "duration": 19,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-05 — Eliminar una tarea elimina la tarea indicada sin afectar a las demás",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 8,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "elimina la tarea indicada sin afectar a las demás",
+          "startAt": 1796576846416
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 13,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos sin title → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin title → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846435
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos title null → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "title null → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846448
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos title vacío → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "title vacío → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846460
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 13,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos title con solo espacios → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "title con solo espacios → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846472
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 15,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos title numérico → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "title numérico → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846485
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos title como arreglo → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "title como arreglo → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846500
+        },
+        {
+          "ancestorTitles": [
+            "CP-06 — Rechazar títulos inválidos"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-06 — Rechazar títulos inválidos campo no permitido (status) → 400 VALIDATION_ERROR sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "campo no permitido (status) → 400 VALIDATION_ERROR sin cambios en la base",
+          "startAt": 1796576846511
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título de 2 caracteres → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título de 2 caracteres → 400",
+          "startAt": 1796576846521
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título de 3 caracteres → 201",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título de 3 caracteres → 201",
+          "startAt": 1796576846532
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título de 100 caracteres → 201",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título de 100 caracteres → 201",
+          "startAt": 1796576846540
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título de 101 caracteres → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título de 101 caracteres → 400",
+          "startAt": 1796576846548
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título \"  ab  \" (2 sin espacios laterales) → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título \"  ab  \" (2 sin espacios laterales) → 400",
+          "startAt": 1796576846556
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título \"  abc  \" (3 sin espacios laterales) → 201",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título \"  abc  \" (3 sin espacios laterales) → 201",
+          "startAt": 1796576846563
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción título de 3 caracteres fuera del BMP → 201",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "título de 3 caracteres fuera del BMP → 201",
+          "startAt": 1796576846571
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción descripción de 500 caracteres → 201",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "descripción de 500 caracteres → 201",
+          "startAt": 1796576846580
+        },
+        {
+          "ancestorTitles": [
+            "CP-07 — Valores límite de título y descripción"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-07 — Valores límite de título y descripción descripción de 501 caracteres → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "descripción de 501 caracteres → 400",
+          "startAt": 1796576846589
+        },
+        {
+          "ancestorTitles": [
+            "CP-08 — Rechazar estados inválidos"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-08 — Rechazar estados inválidos estado \"done\" → 400 VALIDATION_ERROR y la tarea no cambia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "estado \"done\" → 400 VALIDATION_ERROR y la tarea no cambia",
+          "startAt": 1796576846598
+        },
+        {
+          "ancestorTitles": [
+            "CP-08 — Rechazar estados inválidos"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-08 — Rechazar estados inválidos estado \"PENDING\" (mayúsculas) → 400 VALIDATION_ERROR y la tarea no cambia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "estado \"PENDING\" (mayúsculas) → 400 VALIDATION_ERROR y la tarea no cambia",
+          "startAt": 1796576846610
+        },
+        {
+          "ancestorTitles": [
+            "CP-08 — Rechazar estados inválidos"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-08 — Rechazar estados inválidos estado null → 400 VALIDATION_ERROR y la tarea no cambia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "estado null → 400 VALIDATION_ERROR y la tarea no cambia",
+          "startAt": 1796576846621
+        },
+        {
+          "ancestorTitles": [
+            "CP-08 — Rechazar estados inválidos"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-08 — Rechazar estados inválidos estado numérico → 400 VALIDATION_ERROR y la tarea no cambia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "estado numérico → 400 VALIDATION_ERROR y la tarea no cambia",
+          "startAt": 1796576846633
+        },
+        {
+          "ancestorTitles": [
+            "CP-08 — Rechazar estados inválidos"
+          ],
+          "duration": 15,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-08 — Rechazar estados inválidos estado cuerpo vacío → 400 VALIDATION_ERROR y la tarea no cambia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "estado cuerpo vacío → 400 VALIDATION_ERROR y la tarea no cambia",
+          "startAt": 1796576846645
+        },
+        {
+          "ancestorTitles": [
+            "CP-08 — Rechazar estados inválidos"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-08 — Rechazar estados inválidos estado campo adicional no permitido → 400 VALIDATION_ERROR y la tarea no cambia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "estado campo adicional no permitido → 400 VALIDATION_ERROR y la tarea no cambia",
+          "startAt": 1796576846660
+        },
+        {
+          "ancestorTitles": [
+            "CP-09 — Operar sobre un identificador inexistente"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-09 — Operar sobre un identificador inexistente GET → 404 NOT_FOUND sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "GET → 404 NOT_FOUND sin cambios en la base",
+          "startAt": 1796576846671
+        },
+        {
+          "ancestorTitles": [
+            "CP-09 — Operar sobre un identificador inexistente"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-09 — Operar sobre un identificador inexistente PATCH → 404 NOT_FOUND sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PATCH → 404 NOT_FOUND sin cambios en la base",
+          "startAt": 1796576846682
+        },
+        {
+          "ancestorTitles": [
+            "CP-09 — Operar sobre un identificador inexistente"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-09 — Operar sobre un identificador inexistente DELETE → 404 NOT_FOUND sin cambios en la base",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DELETE → 404 NOT_FOUND sin cambios en la base",
+          "startAt": 1796576846692
+        },
+        {
+          "ancestorTitles": [
+            "CP-10 — Cuerpos malformados"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-10 — Cuerpos malformados JSON sin cerrar → 400, controlado; el servidor sigue atendiendo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "JSON sin cerrar → 400, controlado; el servidor sigue atendiendo",
+          "startAt": 1796576846703
+        },
+        {
+          "ancestorTitles": [
+            "CP-10 — Cuerpos malformados"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-10 — Cuerpos malformados arreglo → 400, controlado; el servidor sigue atendiendo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "arreglo → 400, controlado; el servidor sigue atendiendo",
+          "startAt": 1796576846712
+        },
+        {
+          "ancestorTitles": [
+            "CP-10 — Cuerpos malformados"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-10 — Cuerpos malformados valor primitivo JSON → 400, controlado; el servidor sigue atendiendo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "valor primitivo JSON → 400, controlado; el servidor sigue atendiendo",
+          "startAt": 1796576846720
+        },
+        {
+          "ancestorTitles": [
+            "CP-10 — Cuerpos malformados"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-10 — Cuerpos malformados cuerpo de más de 10 KB → 413, controlado; el servidor sigue atendiendo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "cuerpo de más de 10 KB → 413, controlado; el servidor sigue atendiendo",
+          "startAt": 1796576846729
+        }
+      ],
+      "endTime": 1796576846792,
+      "message": "",
+      "name": "<proyecto>/tests/catalog/tasks.api.test.js",
+      "startTime": 1796576845323,
+      "status": "passed",
+      "summary": ""
+    }
+  ],
+  "wasInterrupted": false
+}

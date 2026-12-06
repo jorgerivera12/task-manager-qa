@@ -13,7 +13,9 @@
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:coverage": "npm test -- --coverage",
-    "test:report": "npm test -- --coverage --json --outputFile=reports/jest-results.json"
+    "pretest:report": "node -e \"require('node:fs').mkdirSync('reports', { recursive: true })\"",
+    "test:report":"npm test -- --coverage --json --outputFile=reports/jest-results.json",
+    "metrics": "node scripts/metricas.js"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,182 @@
+# Evidencia 04 — Diagnóstico del fallo de CP-13 (DEF-01)
+# Fecha: 2026-12-06 | Node v24.23.0 | SQLite 3.54.1 | usuario sin privilegios
+# Objetivo: determinar si el fallo de CP-13 (evidencias/03-ejecucion-1.txt) se origina en la prueba o
+# en el producto, e identificar la causa. Los scripts se ejecutaron sobre directorios temporales.
+
+## 1. Reproducción con el código del proyecto (src/infrastructure/persistence/sqlite/database.js)
+
+Script ejecutado desde la raíz del proyecto:
+
+    // Reproducción mínima de CP-13 con el código del proyecto: lista los archivos y sus permisos en cada paso.
+    import { chmodSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+    import { tmpdir } from 'node:os';
+    import { join } from 'node:path';
+    import { closeDatabase, openDatabase } from './src/infrastructure/persistence/sqlite/database.js';
+    
+    const dir = mkdtempSync(join(tmpdir(), 'def-01-'));
+    const dbPath = join(dir, 'tasks.db');
+    const INSERT = "INSERT INTO tasks (id, title, status, created_at, updated_at) VALUES (?, ?, 'pending', '2026-12-06T12:00:00.000Z', '2026-12-06T12:00:00.000Z')";
+    const files = (step) =>
+      console.log(step.padEnd(42), readdirSync(dir).sort().map((f) => `${f} (${(statSync(join(dir, f)).mode & 0o777).toString(8)})`).join('  '));
+    const write = (db, id) => {
+      try { db.prepare(INSERT).run(id, `Tarea ${id}`); return 'correcta'; }
+      catch (e) { return `rechazada: ${e.constructor.name} ${e.code ?? ''} errcode=${e.errcode ?? '-'} "${e.message}"`; }
+    };
+    
+    let db = openDatabase(dbPath);
+    console.log('journal_mode:', db.prepare('PRAGMA journal_mode').get().journal_mode);
+    write(db, 'a');
+    closeDatabase(db);                       files('1. Base creada con una tarea y cerrada:');
+    chmodSync(dbPath, 0o444);                files('2. chmod 444 sobre tasks.db:');
+    db = openDatabase(dbPath);               files('3. Abierta sin permiso de escritura:');
+    console.log('   escritura:', write(db, 'b'));
+    console.log('   lectura: ', db.prepare('SELECT COUNT(*) AS n FROM tasks').get().n, 'tarea(s)');
+    closeDatabase(db);                       files('4. Cerrada:');
+    chmodSync(dbPath, 0o644);                files('5. chmod 644 sobre tasks.db:');
+    db = openDatabase(dbPath);               files('6. Abierta de nuevo:');
+    console.log('   escritura:', write(db, 'c'));
+    closeDatabase(db);
+    rmSync(dir, { recursive: true, force: true });
+
+Salida:
+
+journal_mode: wal
+1. Base creada con una tarea y cerrada:    tasks.db (644)
+2. chmod 444 sobre tasks.db:               tasks.db (444)
+3. Abierta sin permiso de escritura:       tasks.db (444)  tasks.db-shm (444)  tasks.db-wal (444)
+   escritura: rechazada: Error ERR_SQLITE_ERROR errcode=8 "attempt to write a readonly database"
+   lectura:  1 tarea(s)
+4. Cerrada:                                tasks.db (444)  tasks.db-shm (444)  tasks.db-wal (444)
+5. chmod 644 sobre tasks.db:               tasks.db (644)  tasks.db-shm (444)  tasks.db-wal (444)
+6. Abierta de nuevo:                       tasks.db (644)  tasks.db-shm (444)  tasks.db-wal (644)
+   escritura: rechazada: Error ERR_SQLITE_ERROR errcode=8 "attempt to write a readonly database"
+
+Interpretación: al abrir en modo WAL un archivo sin permiso de escritura (paso 3), SQLite crea los
+archivos auxiliares tasks.db-wal y tasks.db-shm con los mismos permisos que la base (444). Como la conexión
+no puede escribir en la base, no los elimina al cerrarse (paso 4). Al restaurar el permiso solo de tasks.db
+(paso 5, tal como indica CP-13), tasks.db-shm sigue en 444 y la escritura vuelve a fallar con
+SQLITE_READONLY (errcode 8), que la aplicación traduce a 500 PERSISTENCE_ERROR.
+
+Conclusión: la prueba reproduce fielmente el procedimiento especificado; el origen está en el producto
+(configuración de la conexión en openDatabase), no en la prueba.
+
+## 2. Alternativa descartada: abrir la conexión en modo de solo lectura
+
+Prototipo aislado con node:sqlite (opción readOnly: true cuando el archivo no admite escritura):
+
+tras cierre 1:         t.db:644
+writable? false
+abierta readOnly:      t.db:444
+lectura: 1 | escritura: 8 attempt to write a readonly database
+tras cierre RO:        t.db:444 t.db-shm:444 t.db-wal:444
+abierta 644:           t.db:644 t.db-shm:444 t.db-wal:644
+escritura 644: 8 attempt to write a readonly database | total: 1
+final:                 t.db:644 t.db-shm:444 t.db-wal:644
+
+Resultado: no resuelve el fallo. En modo WAL los lectores también necesitan el índice -shm, que SQLite
+vuelve a crear con permisos 444.
+
+## 3. Alternativa evaluada: diario de reversión (journal_mode = DELETE)
+
+Prototipo aislado: base creada en WAL y reabierta con DELETE; transacción abierta interrumpida con
+SIGKILL (equivalente a CP-12); después, el procedimiento de CP-13.
+
+modo tras reabrir: delete
+migrada a DELETE:        t.db:644
+tras SIGKILL:            t.db:644 t.db-journal:644
+filas tras crash: a
+escritura: OK
+tras recuperar:          t.db:644
+abierta 444:             t.db:444
+lectura: a,b | escritura: 8 attempt to write a readonly database
+tras cierre 444:         t.db:444
+escritura 644: OK | filas: a,b,c
+final:                   t.db:644
+
+Resultado: la transacción interrumpida se descarta mediante el diario caliente (-journal), una base en
+444 se lee sin crear archivos auxiliares, y la escritura se recupera al restaurar el permiso.
+
+## 4. Caso límite de la alternativa del apartado 3
+
+Base heredada en modo WAL que ya no admite escritura cuando se intenta cambiar el modo de diario:
+
+pragma error: 3850 disk I/O error
+lectura: 1
+[ 't.db', 't.db-shm', 't.db-wal' ]
+
+Resultado: el cambio de modo falla (error de E/S) y la apertura terminaría con un PersistenceError
+controlado. Solo afecta a una base creada en WAL por la versión actual que, además, pierda el permiso
+de escritura antes de abrirse con la versión corregida.
+
+## Anexo: código de los prototipos de los apartados 2 a 4
+
+### cp13-fix.mjs
+
+    import { accessSync, constants, chmodSync, mkdtempSync, readdirSync, statSync, rmSync } from 'node:fs';
+    import { join } from 'node:path';
+    import { tmpdir } from 'node:os';
+    import { DatabaseSync } from 'node:sqlite';
+    const dir = mkdtempSync(join(tmpdir(), 'cp13b-'));
+    const p = join(dir, 't.db');
+    const ls = (l) => console.log(l.padEnd(22), readdirSync(dir).map(f => `${f}:${(statSync(join(dir,f)).mode & 0o777).toString(8)}`).join(' '));
+    const ins = (db, id) => { try { db.prepare(`INSERT INTO t VALUES ('${id}')`).run(); return 'OK'; } catch (e) { return `${e.errcode} ${e.message}`; } };
+    let db = new DatabaseSync(p); db.exec('PRAGMA journal_mode=WAL; CREATE TABLE t(id TEXT); INSERT INTO t VALUES (\'a\')'); db.close(); ls('tras cierre 1:');
+    chmodSync(p, 0o444);
+    let writable = true; try { accessSync(p, constants.W_OK); } catch { writable = false; }
+    console.log('writable?', writable);
+    db = new DatabaseSync(p, { readOnly: true }); ls('abierta readOnly:');
+    console.log('lectura:', db.prepare('SELECT count(*) n FROM t').get().n, '| escritura:', ins(db, 'b'));
+    db.close(); ls('tras cierre RO:');
+    chmodSync(p, 0o644);
+    db = new DatabaseSync(p); db.exec('PRAGMA journal_mode=WAL'); ls('abierta 644:');
+    console.log('escritura 644:', ins(db, 'c'), '| total:', db.prepare('SELECT count(*) n FROM t').get().n);
+    db.close(); ls('final:');
+    rmSync(dir, { recursive: true });
+
+### child-del.mjs
+
+    import { DatabaseSync } from 'node:sqlite';
+    const db = new DatabaseSync(process.argv[2]);
+    db.exec('PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; BEGIN IMMEDIATE; INSERT INTO t VALUES (\'no-confirmada\'); UPDATE t SET id=\'modificada\' WHERE id=\'a\';');
+    console.log('TX'); setInterval(() => {}, 1000);
+
+### cp13-del.mjs
+
+    import { chmodSync, mkdtempSync, readdirSync, statSync, rmSync } from 'node:fs';
+    import { spawn } from 'node:child_process';
+    import { join } from 'node:path';
+    import { tmpdir } from 'node:os';
+    import { DatabaseSync } from 'node:sqlite';
+    const dir = mkdtempSync(join(tmpdir(), 'cp13c-'));
+    const p = join(dir, 't.db');
+    const ls = (l) => console.log(l.padEnd(24), readdirSync(dir).map(f => `${f}:${(statSync(join(dir,f)).mode & 0o777).toString(8)}`).join(' '));
+    const open = () => { const d = new DatabaseSync(p); d.exec('PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL'); return d; };
+    const ins = (db, id) => { try { db.prepare(`INSERT INTO t VALUES ('${id}')`).run(); return 'OK'; } catch (e) { return `${e.errcode} ${e.message}`; } };
+    const rows = (db) => db.prepare('SELECT id FROM t ORDER BY rowid').all().map(r => r.id).join(',');
+    // Migración desde WAL: base creada en WAL y reabierta con DELETE
+    let db = new DatabaseSync(p); db.exec("PRAGMA journal_mode=WAL; CREATE TABLE t(id TEXT); INSERT INTO t VALUES ('a')"); db.close();
+    db = open(); console.log('modo tras reabrir:', db.prepare('PRAGMA journal_mode').get().journal_mode); db.close(); ls('migrada a DELETE:');
+    // CP-12 equivalente
+    const child = spawn(process.execPath, ['child-del.mjs', p], { stdio: ['ignore', 'pipe', 'inherit'] });
+    await new Promise((r) => child.stdout.on('data', (c) => { if (String(c).includes('TX')) { child.kill('SIGKILL'); child.on('exit', r); } }));
+    ls('tras SIGKILL:');
+    db = open(); console.log('filas tras crash:', rows(db)); console.log('escritura:', ins(db, 'b')); db.close(); ls('tras recuperar:');
+    // CP-13 equivalente
+    chmodSync(p, 0o444);
+    db = open(); ls('abierta 444:'); console.log('lectura:', rows(db), '| escritura:', ins(db, 'x')); db.close(); ls('tras cierre 444:');
+    chmodSync(p, 0o644);
+    db = open(); console.log('escritura 644:', ins(db, 'c'), '| filas:', rows(db)); db.close(); ls('final:');
+    rmSync(dir, { recursive: true });
+
+### legacy.mjs
+
+    import { chmodSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+    import { join } from 'node:path'; import { tmpdir } from 'node:os';
+    import { DatabaseSync } from 'node:sqlite';
+    const dir = mkdtempSync(join(tmpdir(), 'leg-')); const p = join(dir, 't.db');
+    let db = new DatabaseSync(p); db.exec("PRAGMA journal_mode=WAL; CREATE TABLE t(id TEXT); INSERT INTO t VALUES ('a')"); db.close();
+    chmodSync(p, 0o444);
+    db = new DatabaseSync(p);
+    try { console.log('pragma:', db.prepare('PRAGMA journal_mode=DELETE').get()); } catch (e) { console.log('pragma error:', e.errcode, e.message); }
+    try { console.log('lectura:', db.prepare('SELECT count(*) n FROM t').get().n); } catch (e) { console.log('lectura error:', e.errcode, e.message); }
+    db.close(); console.log(readdirSync(dir)); chmodSync(p, 0o644); rmSync(dir, { recursive: true });
