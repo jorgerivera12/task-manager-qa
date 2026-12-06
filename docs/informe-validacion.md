@@ -52,7 +52,7 @@ El orden de los commits en el historial del repositorio permite comprobar que lo
 
 Ubuntu 24.04.4 LTS, Node.js 24.23.0, npm 11.21.3, SQLite 3.54.1, Jest 30.5.2 y Supertest 7.3.2, con un usuario sin privilegios. Los resultados solo son válidos para este ambiente.
 
-El repositorio incluye un flujo de integración continua que repite `npm ci` y la suite con cobertura en cada cambio publicado en la rama principal.
+El repositorio incluye un flujo de integración continua que repite `npm ci` y la suite con cobertura en cada cambio publicado en la rama principal. Su ejecución en GitHub Actions (`ubuntu-latest`, Node.js según `.nvmrc`) se completó correctamente (confirmado el 6 de diciembre de 2026); el registro está en la pestaña *Actions* del repositorio. Es un segundo ambiente Linux, así que no amplía la validez de los resultados a otros sistemas operativos.
 
 ## 3. Resultados
 

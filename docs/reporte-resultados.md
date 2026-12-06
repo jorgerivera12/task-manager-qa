@@ -125,14 +125,14 @@ Sobre CA-07 en la ejecución 1: incluso con DEF-01 abierto, CP-13 confirmó que 
 | RP-06 Operación básica incorrecta | Alto | CP-01 a CP-05, VA-01 | Aprobados | Mitigado |
 | RP-07 Errores internos expuestos o caída | Medio | CP-09, CP-10, VF-01 | Aprobados | Parcialmente mitigado: el error no previsto (`INTERNAL_ERROR`) no se verificó (L-06) |
 | RP-08 Acoplamiento al motor | Medio | VA-01 a VA-06 | Aprobadas | Mitigado para la sustitución; la migración real queda fuera del alcance (L-07) |
-| RP-09 Regresiones no detectadas | Alto | Cobertura, VA-03, instalación limpia | La suite detectó DEF-01 y confirmó la ausencia de regresiones tras corregirlo | Mitigado; el flujo de integración continua repetirá la suite en cada cambio publicado |
+| RP-09 Regresiones no detectadas | Alto | Cobertura, VA-03, instalación limpia | La suite detectó DEF-01 y confirmó la ausencia de regresiones tras corregirlo | Mitigado; el flujo de integración continua repite la suite en cada cambio publicado y su ejecución se completó correctamente |
 | RP-10 Inyección de SQL | Medio | VF-03, inspección del adaptador ([08](evidencias/08-inspeccion-dependencias.txt)) | Aprobada; las interpolaciones solo insertan constantes del código | Mitigado |
 
 ## 7. Limitaciones de la evaluación
 
 | ID | Limitación | Efecto sobre las conclusiones |
 |---|---|---|
-| L-01 | Un solo ambiente: Linux, Node.js 24.23.0 y SQLite 3.54.1. El flujo de integración continua añade un segundo ambiente Linux, pero su resultado se registrará después de publicarlo. | Los resultados no se extrapolan a Windows, macOS ni a otras versiones de Node.js. Con Node.js 22, la suite falla en 5 pruebas, y `engines` no impide instalar con esa versión ([07](evidencias/07-instalacion-limpia.txt), apartado 2). |
+| L-01 | Un solo ambiente: Linux, Node.js 24.23.0 y SQLite 3.54.1. El flujo de integración continua añade un segundo ambiente Linux (`ubuntu-latest`, con la versión de `.nvmrc`); su ejecución en GitHub Actions se completó correctamente (confirmado el 6 de diciembre de 2026; el registro está en la pestaña *Actions* del repositorio). | Los resultados no se extrapolan a Windows, macOS ni a otras versiones de Node.js. Con Node.js 22, la suite falla en 5 pruebas, y `engines` no impide instalar con esa versión ([07](evidencias/07-instalacion-limpia.txt), apartado 2). |
 | L-02 | `node:sqlite` tiene un nivel de estabilidad 1.2 (*release candidate*) en Node.js 24. | Una actualización de Node.js podría cambiar su comportamiento; la suite permite detectarlo. |
 | L-03 | La misma persona diseñó, implementó y probó el producto. | No hay independencia entre el desarrollo y la verificación; los casos pueden compartir las suposiciones del diseño. |
 | L-04 | La recuperación se verificó con la interrupción del proceso (`SIGKILL`), permisos de archivo y un archivo dañado. | No se verificaron cortes de energía, fallos de hardware ni disco lleno. |
