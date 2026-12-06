@@ -1,0 +1,120 @@
+# Evidencia 08 — Inspección estática del adaptador SQLite y auditoría de dependencias (Etapa 8)
+# Fecha: 2026-12-06 | Node v24.23.0 | npm 11.21.3 | Versión inspeccionada: commit 0a65c68
+# Las rutas absolutas del proyecto se sustituyen por <proyecto>.
+
+$ git rev-parse --short HEAD
+0a65c68
+
+## 1. Inspección de las sentencias SQL (RNF-04, RP-10)
+
+$ grep -rnF '${' src/infrastructure/persistence/sqlite/   # interpolaciones (búsqueda literal)
+src/infrastructure/persistence/sqlite/database.js:79:    db.exec(`PRAGMA user_version = ${SCHEMA_VERSION};`);
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:16:  insert: `INSERT INTO tasks (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:18:  findAll: `SELECT ${COLUMNS} FROM tasks ORDER BY created_at, rowid`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:19:  findAllByStatus: `SELECT ${COLUMNS} FROM tasks WHERE status = ? ORDER BY created_at, rowid`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:20:  findById: `SELECT ${COLUMNS} FROM tasks WHERE id = ?`,
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:21:  updateStatus: `UPDATE tasks SET status = ?, updated_at = ? WHERE id = ? RETURNING ${COLUMNS}`,
+
+$ grep -rn 'COLUMNS =\|SCHEMA_VERSION =' src/infrastructure/persistence/sqlite/   # origen de los valores interpolados
+src/infrastructure/persistence/sqlite/database.js:16:export const SCHEMA_VERSION = 1;
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:13:const COLUMNS = 'id, title, description, status, created_at, updated_at';
+
+$ grep -rn 'prepare(\|exec(' src/infrastructure/persistence/sqlite/   # puntos donde se ejecuta SQL
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:39:      Object.fromEntries(Object.entries(SQL).map(([name, sql]) => [name, db.prepare(sql)])),
+src/infrastructure/persistence/sqlite/database.js:62:  if (!inMemory) db.exec('PRAGMA journal_mode = DELETE;');
+src/infrastructure/persistence/sqlite/database.js:63:  db.exec('PRAGMA synchronous = FULL;');
+src/infrastructure/persistence/sqlite/database.js:64:  db.exec('PRAGMA busy_timeout = 5000;');
+src/infrastructure/persistence/sqlite/database.js:73:  const { user_version: currentVersion } = db.prepare('PRAGMA user_version;').get();
+src/infrastructure/persistence/sqlite/database.js:76:  db.exec('BEGIN IMMEDIATE;');
+src/infrastructure/persistence/sqlite/database.js:78:    db.exec(SCHEMA_SQL);
+src/infrastructure/persistence/sqlite/database.js:79:    db.exec(`PRAGMA user_version = ${SCHEMA_VERSION};`);
+src/infrastructure/persistence/sqlite/database.js:80:    db.exec('COMMIT;');
+src/infrastructure/persistence/sqlite/database.js:82:    if (db.isTransaction) db.exec('ROLLBACK;');
+
+$ grep -rn "node:sqlite" src/ --include=*.js
+src/infrastructure/persistence/sqlite/sqlite-error.mapper.js:2: * Traducción de errores de SQLite (node:sqlite) a errores de aplicación.
+src/infrastructure/persistence/sqlite/sqlite-error.mapper.js:35: * Indica si el error proviene de node:sqlite.
+src/infrastructure/persistence/sqlite/database.js:10:import { DatabaseSync } from 'node:sqlite';
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:4: * Adapta la API síncrona de node:sqlite (DatabaseSync) al contrato asíncrono del repositorio:
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:26:  /** @type {import('node:sqlite').DatabaseSync} */
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:29:  /** @type {Record<keyof typeof SQL, import('node:sqlite').StatementSync>} */
+src/infrastructure/persistence/sqlite/sqlite-task.repository.js:33:   * @param {import('node:sqlite').DatabaseSync} db Conexión abierta con el esquema aplicado.
+
+Interpretación: las seis interpolaciones insertan constantes definidas en el propio código (COLUMNS,
+lista fija de columnas; SCHEMA_VERSION, entero). Los valores recibidos de la API llegan siempre como
+parámetros "?" de sentencias preparadas. node:sqlite solo se importa en database.js; las demás
+coincidencias son comentarios y anotaciones de tipo dentro de la misma capa. VF-03 lo comprueba de forma
+dinámica: un título con sintaxis SQL se almacena de forma literal.
+
+## 2. Auditoría de dependencias
+
+$ npm audit --omit=dev   # dependencias de producción
+found 0 vulnerabilities
+[código de salida: 0]
+
+$ npm audit   # incluye dependencias de desarrollo
+  test-exclude  >=7.0.0
+  Depends on vulnerable versions of glob
+  Depends on vulnerable versions of minimatch
+  node_modules/test-exclude
+    babel-plugin-istanbul  >=8.0.0
+    Depends on vulnerable versions of test-exclude
+    node_modules/babel-plugin-istanbul
+      @jest/transform  >=30.5.0
+      Depends on vulnerable versions of babel-plugin-istanbul
+      node_modules/@jest/transform
+        babel-jest  >=30.5.0
+        Depends on vulnerable versions of @jest/transform
+        Depends on vulnerable versions of babel-plugin-istanbul
+        node_modules/babel-jest
+        jest-snapshot  >=30.5.0
+        Depends on vulnerable versions of @jest/transform
+        node_modules/jest-snapshot
+          @jest/expect  >=30.5.0
+          Depends on vulnerable versions of jest-snapshot
+          node_modules/@jest/expect
+            @jest/globals  >=30.5.0
+            Depends on vulnerable versions of @jest/expect
+            node_modules/@jest/globals
+          jest-resolve-dependencies  >=30.5.0
+          Depends on vulnerable versions of jest-snapshot
+          node_modules/jest-resolve-dependencies
+
+minimatch  7.0.0 - 11.0.7
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+fix available via `npm audit fix --force`
+Will install jest@30.4.2, which is a breaking change
+node_modules/minimatch
+node_modules/test-exclude/node_modules/glob/node_modules/minimatch
+
+18 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+[código de salida: 1]
+
+$ npm ls glob --all | head -20   # origen de la dependencia afectada
+task-manager-qa@1.0.0 <proyecto>
+└─┬ jest@30.5.2
+  └─┬ @jest/core@30.5.2
+    ├─┬ @jest/reporters@30.5.2
+    │ └── glob@13.0.7
+    ├─┬ @jest/transform@30.5.2
+    │ └─┬ babel-plugin-istanbul@8.0.0
+    │   └─┬ test-exclude@7.0.2
+    │     └── glob@10.5.0
+    ├─┬ jest-config@30.5.2
+    │ └── glob@13.0.7 deduped
+    └─┬ jest-runtime@30.5.2
+      └── glob@13.0.7 deduped
+
+
+Interpretación: las dependencias de producción (express y sus dependencias) no tienen vulnerabilidades
+conocidas. Las 18 de severidad moderada pertenecen a la cadena de dependencias de Jest (glob y minimatch,
+a través de test-exclude y babel-plugin-istanbul), que solo se usa durante el desarrollo y las pruebas.
+La corrección que propone npm (jest@30.4.2) es un cambio de versión hacia atrás. Al preparar el entorno
+la probé en un directorio de ensayo separado y conservaba las mismas 18 vulnerabilidades, por lo que no
+la apliqué.
+Se trata como riesgo residual bajo (ver reporte-resultados.md).

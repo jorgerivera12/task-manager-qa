@@ -1,0 +1,31 @@
+# Integración continua mínima: instala las dependencias exactas y ejecuta la suite completa con los
+# umbrales de cobertura de jest.config.js. El runner de GitHub no se ejecuta como root, por lo que
+# CP-13 (fallo de escritura por permisos) se ejecuta igual que en local.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar la suite con cobertura
+        run: npm run test:coverage

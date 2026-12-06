@@ -152,6 +152,7 @@ La lógica de negocio depende del contrato `TaskRepository` y no del motor de ba
 | [docs/arquitectura.md](docs/arquitectura.md) | Capas, reglas de dependencia, patrones (Repository, Adapter, Factory, DI), contrato del repositorio y persistencia SQLite. |
 | [docs/plan-pruebas.md](docs/plan-pruebas.md) | Plan de pruebas (ISO/IEC/IEEE 29119-3): objetivo, alcance, ambiente, estrategia, riesgos, roles y criterios. |
 | [docs/casos-prueba.md](docs/casos-prueba.md) | Especificación de los 13 casos del catálogo y de las verificaciones arquitectónicas y de fiabilidad. |
+| [docs/reporte-resultados.md](docs/reporte-resultados.md) | Resultados de las ejecuciones, métricas, evaluación de los criterios, limitaciones y riesgos residuales. |
 | [docs/defectos.md](docs/defectos.md) | Registro de defectos: severidad, causa, corrección, estado y evidencias. |
 | [docs/evidencias/](docs/evidencias/) | Salidas reales de las verificaciones y ejecuciones. |
 

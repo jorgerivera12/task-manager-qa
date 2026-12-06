@@ -1,0 +1,77 @@
+# Evidencia 07 — Instalación limpia siguiendo el README (criterio CA-08, requisito RNF-08)
+# Fecha: 2026-12-06 | Sistema: Linux | nvm con Node.js 24 instalado previamente (requisito del README)
+# Procedimiento: clon del repositorio público por HTTPS en un directorio temporal vacío, sin reutilizar
+# node_modules ni ningún archivo del directorio de trabajo, y ejecución de los comandos del README.
+# El directorio temporal se sustituye por <tmp>.
+
+## 1. Primera verificación: versión publicada 0a65c68 (Etapa 8)
+
+$ cd <directorio temporal vacío> && ls -A | wc -l
+0
+
+$ git clone https://github.com/jorgerivera12/task-manager-qa.git
+Clonando en 'task-manager-qa'...
+[código de salida: 0]
+
+$ git log --oneline -1
+0a65c68 fix: use rollback journal so writes recover after a read-only incident (DEF-01)
+
+$ ls -A data/ && ls node_modules 2>/dev/null | wc -l   # sin base de datos ni dependencias instaladas
+.gitkeep
+0
+
+$ nvm use
+Found '<tmp>/task-manager-qa/.nvmrc' with version <24>
+Now using node v24.23.0 (npm v11.21.3)
+[código de salida: 0]
+
+$ node --version && npm --version
+v24.23.0
+11.21.3
+
+$ npm ci
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 361 packages, and audited 362 packages in 3s
+
+83 packages are looking for funding
+  run `npm fund` for details
+
+18 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[código de salida: 0]
+
+$ npm test
+
+> task-manager-qa@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js
+
+
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+Snapshots:   0 total
+Time:        1.478 s
+Ran all test suites.
+[código de salida: 0]
+
+$ ls -A data/   # después de las pruebas
+.gitkeep
+
+Resultado: npm ci y npm test terminan con código 0 (12/12 suites y 114/114 pruebas) en un clon limpio,
+con Node.js 24 seleccionado mediante .nvmrc. Las pruebas no crean data/tasks.db.
+
+Observaciones:
+- npm avisa de que glob@10.5.0 está obsoleto y resume las 18 vulnerabilidades moderadas de las
+  dependencias de desarrollo (analizadas en 08-inspeccion-dependencias.txt).
+- npm 11 no ejecuta el script de instalación de @parcel/watcher porque no está autorizado en
+  allowScripts. Es una dependencia de Jest (jest -> @jest/core -> jest-haste-map -> @parcel/watcher,
+  según npm ls) que no forma parte de las dependencias de producción, y la suite se ejecuta sin errores.
+- Esta verificación se repetirá sobre la versión final del README (Etapa 9).

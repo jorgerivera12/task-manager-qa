@@ -1,0 +1,109 @@
+# Evidencia 06 — Cobertura de código y tiempo de la suite (Etapa 8, métrica F-07 y criterio CA-06)
+# Fecha: 2026-12-06 | Node v24.23.0 | Jest 30.5.2 (proveedor v8) | Versión medida: commit 0a65c68
+# Alcance de la medición: src/**/*.js salvo src/server.js (arranque, verificado con 02-smoke-api.txt
+# y 05-reejecucion.txt, apartado 5).
+
+## 1. Medición
+
+$ git rev-parse --short HEAD && git status --short
+0a65c68
+
+$ grep -n -A 8 'coverageThreshold' jest.config.js
+18:  coverageThreshold: {
+19-    global: {
+20-      statements: 80,
+21-      lines: 80,
+22-      branches: 70,
+23-    },
+24-  },
+25-};
+
+$ /usr/bin/time -f 'Tiempo total del proceso: %e s' npm run test:coverage
+
+> task-manager-qa@1.0.0 test:coverage
+> npm test -- --coverage
+
+
+> task-manager-qa@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage
+
+---------------------------------------|---------|----------|---------|---------|-----------------------------------------
+File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                       
+---------------------------------------|---------|----------|---------|---------|-----------------------------------------
+All files                              |   96.88 |    93.54 |   89.18 |   96.88 |                                         
+ src                                   |   97.43 |     87.5 |     100 |   97.43 |                                         
+  app.js                               |   94.28 |    66.66 |     100 |   94.28 | 23-24                                   
+  container.js                         |     100 |      100 |     100 |     100 |                                         
+ src/config                            |     100 |    96.66 |     100 |     100 |                                         
+  env.js                               |     100 |    96.66 |     100 |     100 | 63                                      
+ src/constants                         |     100 |      100 |     100 |     100 |                                         
+  task-status.js                       |     100 |      100 |     100 |     100 |                                         
+ src/contracts                         |   90.15 |      100 |   33.33 |   90.15 |                                         
+  task.repository.js                   |   90.15 |      100 |   33.33 |   90.15 | 64-65,73-74,81-82,93-94,101-102,130-132 
+ src/controllers                       |     100 |      100 |     100 |     100 |                                         
+  task.controller.js                   |     100 |      100 |     100 |     100 |                                         
+ src/errors                            |   96.87 |      100 |   85.71 |   96.87 |                                         
+  app-error.js                         |   96.87 |      100 |   85.71 |   96.87 | 62-63                                   
+ src/infrastructure/persistence        |     100 |      100 |     100 |     100 |                                         
+  repository.factory.js                |     100 |      100 |     100 |     100 |                                         
+ src/infrastructure/persistence/sqlite |   98.12 |    94.44 |     100 |   98.12 |                                         
+  database.js                          |   94.62 |    86.66 |     100 |   94.62 | 82-84,91-92                             
+  sqlite-error.mapper.js               |     100 |    91.66 |     100 |     100 | 64                                      
+  sqlite-task.repository.js            |     100 |      100 |     100 |     100 |                                         
+ src/middlewares                       |   86.36 |    68.18 |   83.33 |   86.36 |                                         
+  error-handler.js                     |   86.36 |    68.18 |   83.33 |   86.36 | 15-19,53-56                             
+ src/routes                            |     100 |      100 |     100 |     100 |                                         
+  tasks.routes.js                      |     100 |      100 |     100 |     100 |                                         
+ src/services                          |     100 |      100 |     100 |     100 |                                         
+  task.service.js                      |     100 |      100 |     100 |     100 |                                         
+ src/validators                        |   98.51 |       95 |     100 |   98.51 |                                         
+  task.validator.js                    |   98.51 |       95 |     100 |   98.51 | 54,58                                   
+---------------------------------------|---------|----------|---------|---------|-----------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.88% ( 1028/1061 )
+Branches     : 93.54% ( 203/217 )
+Functions    : 89.18% ( 66/74 )
+Lines        : 96.88% ( 1028/1061 )
+================================================================================
+
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+Snapshots:   0 total
+Time:        6.556 s
+Ran all test suites.
+Tiempo total del proceso: 7.51 s
+[código de salida: 0]
+
+## 2. Comparación con el criterio CA-06
+
+| Métrica     | Resultado | Umbral | Cumple |
+| Sentencias  | 96,88 %   | 80 %   | Sí     |
+| Líneas      | 96,88 %   | 80 %   | Sí     |
+| Ramas       | 93,54 %   | 70 %   | Sí     |
+| Funciones   | 89,18 %   | —      | (informativa) |
+
+Jest aplica los umbrales de jest.config.js: si no se alcanzaran, el comando terminaría con un código
+de salida distinto de 0. El tiempo de la suite es de 6,6 s según Jest (7,5 s el proceso completo,
+incluido npm).
+
+## 3. Código no cubierto y su interpretación
+
+| Módulo (líneas) | Qué es | Valoración |
+| contracts/task.repository.js (64-65, 73-74, 81-82, 93-94, 101-102, 130-132) | Cuerpos de los métodos abstractos que lanzan NotImplementedError. Las dos implementaciones los sobrescriben, por lo que nunca se ejecutan. | Esperado. Explica también el 33,33 % de funciones del módulo y las líneas 62-63 de errors/app-error.js (constructor de NotImplementedError). |
+| middlewares/error-handler.js (15-19) | notFoundHandler: respuesta 404 ROUTE_NOT_FOUND para rutas inexistentes. | Comportamiento documentado en el README que la suite automatizada no verifica. Solo se comprobó de forma manual en 02-smoke-api.txt. |
+| middlewares/error-handler.js (53-56) | Errores 4xx de Express distintos de JSON malformado o cuerpo grande (BAD_REQUEST) y errores no previstos (500 INTERNAL_ERROR). | Comportamiento documentado sin verificar: no hay ninguna prueba de que un error inesperado responda 500 INTERNAL_ERROR sin exponer detalles internos. |
+| validators/task.validator.js (54, 58) | Descripción que no es texto (400) y descripción con solo espacios (se guarda como null). | Reglas de validación sin verificar. CP-06 y CP-07 prueban el título y la longitud de la descripción, pero no estas dos clases de equivalencia. |
+| infrastructure/persistence/sqlite/database.js (82-84) | Reversión de la transacción si falla la creación del esquema. | Rama defensiva; provocarla exigiría inyectar un fallo artificial durante la creación del esquema. |
+| infrastructure/persistence/sqlite/database.js (91-92) | Error al cerrar una conexión que ya falló. | Rama defensiva difícil de provocar de forma portable. |
+| app.js (23-24) | createApp sin taskService lanza TypeError. | Validación del programador; no forma parte del comportamiento de la API. |
+| config/env.js (63), sqlite-error.mapper.js (64) | Una de las dos alternativas de una expresión condicional en cada línea: la normalización de una variable de entorno vacía tras eliminar espacios, y la elección entre el mensaje específico de un código de SQLite y el mensaje genérico. | Las líneas se ejecutan; solo queda sin recorrer una alternativa en cada una. Impacto bajo. |
+
+## 4. Conclusión
+
+La cobertura supera con holgura los umbrales de CA-06. Sin embargo, el análisis línea a línea muestra
+que tres comportamientos documentados no tienen una verificación automatizada: la ruta inexistente
+(ROUTE_NOT_FOUND), el error no previsto (INTERNAL_ERROR) y dos reglas de validación de la descripción.
+Una cobertura del 96,88 % no garantiza que se haya verificado todo lo especificado: indica qué código se
+ejecutó, no qué resultados se comprobaron. Estas omisiones se registran como limitación en el reporte de
+resultados.
