@@ -47,6 +47,15 @@ Para personalizarla, copie `.env.example` como `.env`:
 
 La base de datos generada en `data/` no se versiona.
 
+## Documentación de calidad
+
+| Documento | Contenido |
+|---|---|
+| [docs/analisis-calidad.md](docs/analisis-calidad.md) | Usuarios, funciones, riesgos, requisitos y atributos ISO/IEC 25010 seleccionados. |
+| [docs/matriz-calidad-trazabilidad.md](docs/matriz-calidad-trazabilidad.md) | Matriz necesidad → atributo → requisito → métrica → método → evidencia → decisión. |
+| [docs/criterios-aceptacion.md](docs/criterios-aceptacion.md) | Criterios de aceptación, fórmulas, escala de severidad y regla de dictamen. |
+| [docs/evidencias/](docs/evidencias/) | Salidas reales de las verificaciones y ejecuciones. |
+
 ## Estado del proyecto
 
 En desarrollo.
