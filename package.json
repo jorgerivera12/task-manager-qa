@@ -1,20 +1,36 @@
 {
   "name": "task-manager-qa",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
+  "description": "API REST de gestión de tareas con persistencia SQLite, evaluada con ISO/IEC 25010 e ISO/IEC/IEEE 29119",
   "main": "src/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:coverage": "npm test -- --coverage",
+    "test:report": "npm test -- --coverage --json --outputFile=reports/jest-results.json"
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com-work:jorgerivera12/task-manager-qa.git"
+    "url": "https://github.com/jorgerivera12/task-manager-qa.git"
   },
-  "keywords": [],
-  "type": "module",
+  "keywords": [
+    "task-manager",
+    "sqlite",
+    "quality-assurance",
+    "iso-25010",
+    "iso-29119"
+  ],
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "30.5.2",
+    "supertest": "7.3.2"
   }
 }

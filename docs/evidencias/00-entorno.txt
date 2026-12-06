@@ -1,0 +1,54 @@
+# Evidencia 00 — Entorno y configuración (Etapa 2)
+# Fecha: 2026-12-06T11:31:09-05:00
+
+$ uname -sr && grep PRETTY_NAME /etc/os-release
+Linux 6.14.0-36-generic
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+
+$ cat .nvmrc
+24
+
+$ node -v && npm -v
+v24.23.0
+11.21.3
+
+$ node -e "<comprobación de node:sqlite>"
+node:sqlite disponible | SQLite 3.54.1 | process.versions.sqlite 3.54.1
+
+$ npx jest --version
+30.5.2
+
+$ npm ls --depth=0
+task-manager-qa@1.0.0 <proyecto>
+├── express@5.3.0
+├── jest@30.5.2
+└── supertest@7.3.2
+
+
+$ npm audit --omit=dev   (dependencias de producción)
+found 0 vulnerabilities
+
+$ npm audit   (incluye dependencias de desarrollo)
+glob  <=14.0.5
+Will install jest@30.4.2, which is a breaking change
+18 moderate severity vulnerabilities
+
+$ node --env-file-if-exists=.env -p "'--env-file-if-exists soportado (sin .env)'"
+.env not found. Continuing without it.
+--env-file-if-exists soportado (sin .env)
+
+$ node --input-type=module -e "<verificación de loadConfig>"
+Sin variables (valores por defecto)      {"env":"development","port":3000,"provider":"sqlite","path":"data/tasks.db"} (inmutable)
+NODE_ENV=test sin DB_PATH                {"env":"test","port":3000,"provider":"sqlite","path":":memory:"} (inmutable)
+NODE_ENV=test con DB_PATH temporal       {"env":"test","port":3000,"provider":"sqlite","path":"/tmp/x/t.db"} (inmutable)
+DB_PATH=:memory:                         {"env":"development","port":3000,"provider":"sqlite","path":":memory:"} (inmutable)
+PORT=8080, DB_PROVIDER=" SQLite "        {"env":"development","port":8080,"provider":"sqlite","path":"data/tasks.db"} (inmutable)
+PORT=abc                                 ConfigurationError [CONFIGURATION_ERROR]: PORT inválido: "abc". Debe ser un entero entre 1 y 65535.
+PORT=70000                               ConfigurationError [CONFIGURATION_ERROR]: PORT inválido: "70000". Debe ser un entero entre 1 y 65535.
+NODE_ENV=staging                         ConfigurationError [CONFIGURATION_ERROR]: NODE_ENV inválido: "staging". Valores permitidos: development, test, production.
+
+$ git check-ignore -v data/tasks.db data/tasks.db-wal reports/jest-results.json .env
+.gitignore:9:data/*.db	data/tasks.db
+.gitignore:10:data/*.db-wal	data/tasks.db-wal
+.gitignore:3:reports/	reports/jest-results.json
+.gitignore:4:.env	.env

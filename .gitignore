@@ -1,5 +1,12 @@
 node_modules/
 coverage/
+reports/
 .env
 *.log
 .DS_Store
+
+# Base de datos SQLite generada en ejecución (no se versiona)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
