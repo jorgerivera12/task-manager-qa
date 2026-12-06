@@ -169,7 +169,7 @@ Los 13 casos del catálogo cumplen la cantidad mínima exigida (4 positivos, 3 n
 | Precondiciones | Archivo SQLite temporal con una tarea A confirmada en `pending`. Linux, usuario sin privilegios. |
 | Pasos | 1. Lanzar un proceso hijo que abre la base con `openDatabase` (la misma configuración que usa la aplicación), inicia una transacción, inserta una tarea X, cambia A a `completed` y avisa al proceso padre sin confirmar. 2. El padre termina el hijo con `SIGKILL`. 3. Componer la aplicación sobre el mismo archivo. 4. `GET /api/tasks`. 5. `POST /api/tasks` con una tarea nueva y `GET /api/tasks`. |
 | Resultado esperado | El hijo termina por `SIGKILL`. 4: 200 con `[A]` en `pending`, sin X. 5: 201 y el listado contiene A y la nueva tarea, porque la base sigue operativa. |
-| Observación | El caso verifica la garantía de atomicidad del motor con la configuración que usa la aplicación (`openDatabase`, en modo WAL), no una lógica transaccional propia. |
+| Observación | El caso verifica la garantía de atomicidad del motor con la configuración que usa la aplicación (`openDatabase`, con el diario de reversión, `journal_mode = DELETE`), no una lógica transaccional propia. |
 | Automatización | `tests/catalog/recovery.test.js` con `tests/support/interrupted-transaction.child.js` |
 
 ### CP-13 — Fallo de escritura controlado

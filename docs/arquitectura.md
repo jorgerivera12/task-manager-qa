@@ -109,9 +109,11 @@ La tabla se declara `STRICT`, de modo que SQLite rechaza valores de un tipo dist
 
 | PRAGMA | Valor | Justificación |
 |---|---|---|
-| `journal_mode` | `WAL` (solo en archivos) | Las transacciones no confirmadas se descartan al reabrir la base, y los lectores no bloquean a los escritores. |
+| `journal_mode` | `DELETE` (solo en archivos) | Diario de reversión: las transacciones no confirmadas se descartan al reabrir la base, y abrir un archivo sin permiso de escritura no crea archivos auxiliares. Sustituye a `WAL` como corrección de DEF-01 (ver la nota siguiente). |
 | `synchronous` | `FULL` | Prioriza la durabilidad de cada transacción confirmada frente al rendimiento de escritura (conflicto de atributos aceptado). |
 | `busy_timeout` | `5000` ms | Espera ante bloqueos temporales en lugar de fallar de inmediato. |
+
+**Cambio de decisión (DEF-01).** La configuración inicial usaba `journal_mode = WAL`. La ejecución 1 mostró que, al abrir en ese modo un archivo sin permiso de escritura, SQLite crea `-wal` y `-shm` con los mismos permisos y no los elimina al cerrar, por lo que la escritura no se recuperaba al restaurar el permiso de la base (CP-13). Con el diario de reversión se conserva la garantía de CP-12 y se elimina ese estado residual. La ventaja que se pierde, que los lectores no bloqueen a los escritores, no es relevante para una aplicación de un solo proceso. Una base creada en modo WAL se convierte al abrirse con permiso de escritura. El análisis está en [defectos.md](defectos.md) y en [04-diagnostico-def-01.txt](evidencias/04-diagnostico-def-01.txt).
 
 ### 6.3. Consultas
 

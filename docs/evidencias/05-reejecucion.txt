@@ -1,0 +1,238 @@
+# Evidencia 05 — Reejecución completa tras la corrección de DEF-01 (Etapa 7b)
+# Fecha: 2026-12-06T12:12:41-05:00 | Node v24.23.0 | npm 11.21.3 | SQLite 3.54.1 | usuario sin privilegios
+# Versión objeto de prueba: commit 6343693 más la corrección de DEF-01 (diff del apartado 1).
+# Los resultados de la ejecución 1 se conservan sin cambios en 03-ejecucion-1.txt y resultados-ejecucion-1.json.
+# Informe JSON archivado: resultados-reejecucion.json (sin coverageMap; rutas sustituidas por <proyecto>).
+# Las métricas se pueden recalcular con: node scripts/metricas.js docs/evidencias/resultados-reejecucion.json
+
+## 1. Ambiente, cambio aplicado y reejecución completa de la suite (regresión)
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-06T17:12:40Z
+
+$ node --version && npm --version && whoami
+v24.23.0
+11.21.3
+jorge
+
+$ git rev-parse --short HEAD && git status --short
+6343693
+ M docs/arquitectura.md
+ M docs/casos-prueba.md
+ M src/infrastructure/persistence/sqlite/database.js
+
+$ git diff -- src/
+diff --git a/src/infrastructure/persistence/sqlite/database.js b/src/infrastructure/persistence/sqlite/database.js
+index 6daf02b..84e2e06 100644
+--- a/src/infrastructure/persistence/sqlite/database.js
++++ b/src/infrastructure/persistence/sqlite/database.js
+@@ -50,12 +50,16 @@ export function closeDatabase(db) {
+ 
+ /**
+  * Configuración por conexión (no modifica el contenido de la base de datos):
+- * - WAL: los lectores no bloquean a los escritores; las transacciones interrumpidas se descartan.
++ * - journal_mode = DELETE (diario de reversión): una transacción interrumpida se descarta al
++ *   reabrir la base, y abrir un archivo sin permiso de escritura no crea archivos auxiliares.
++ *   En modo WAL, SQLite crea -wal y -shm con los permisos de la base y, si esta no admite
++ *   escritura, no los elimina al cerrar, lo que impedía recuperar la escritura al restaurar el
++ *   permiso del archivo (DEF-01, docs/defectos.md).
+  * - synchronous = FULL: prioriza la durabilidad de cada transacción confirmada frente al rendimiento.
+  * - busy_timeout: espera hasta 5 s si otra conexión mantiene un bloqueo.
+  */
+ function configureConnection(db, inMemory) {
+-  if (!inMemory) db.exec('PRAGMA journal_mode = WAL;');
++  if (!inMemory) db.exec('PRAGMA journal_mode = DELETE;');
+   db.exec('PRAGMA synchronous = FULL;');
+   db.exec('PRAGMA busy_timeout = 5000;');
+ }
+
+$ ls -la data/   # antes de la ejecución
+drwxrwxr-x 2 jorge jorge 4096 dic  6 11:56 .
+drwxrwxr-x 9 jorge jorge 4096 dic  6 12:12 ..
+-rw-rw-r-- 1 jorge jorge    0 dic  6 10:39 .gitkeep
+
+$ npm run test:report
+
+> task-manager-qa@1.0.0 pretest:report
+> node -e "require('node:fs').mkdirSync('reports', { recursive: true })"
+
+
+> task-manager-qa@1.0.0 test:report
+> npm test -- --coverage --json --outputFile=reports/jest-results.json
+
+
+> task-manager-qa@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --json --outputFile=reports/jest-results.json
+
+---------------------------------------|---------|----------|---------|---------|-----------------------------------------
+File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                       
+---------------------------------------|---------|----------|---------|---------|-----------------------------------------
+All files                              |   96.88 |    93.54 |   89.18 |   96.88 |                                         
+ src                                   |   97.43 |     87.5 |     100 |   97.43 |                                         
+  app.js                               |   94.28 |    66.66 |     100 |   94.28 | 23-24                                   
+  container.js                         |     100 |      100 |     100 |     100 |                                         
+ src/config                            |     100 |    96.66 |     100 |     100 |                                         
+  env.js                               |     100 |    96.66 |     100 |     100 | 63                                      
+ src/constants                         |     100 |      100 |     100 |     100 |                                         
+  task-status.js                       |     100 |      100 |     100 |     100 |                                         
+ src/contracts                         |   90.15 |      100 |   33.33 |   90.15 |                                         
+  task.repository.js                   |   90.15 |      100 |   33.33 |   90.15 | 64-65,73-74,81-82,93-94,101-102,130-132 
+ src/controllers                       |     100 |      100 |     100 |     100 |                                         
+  task.controller.js                   |     100 |      100 |     100 |     100 |                                         
+ src/errors                            |   96.87 |      100 |   85.71 |   96.87 |                                         
+  app-error.js                         |   96.87 |      100 |   85.71 |   96.87 | 62-63                                   
+ src/infrastructure/persistence        |     100 |      100 |     100 |     100 |                                         
+  repository.factory.js                |     100 |      100 |     100 |     100 |                                         
+ src/infrastructure/persistence/sqlite |   98.12 |    94.44 |     100 |   98.12 |                                         
+  database.js                          |   94.62 |    86.66 |     100 |   94.62 | 82-84,91-92                             
+  sqlite-error.mapper.js               |     100 |    91.66 |     100 |     100 | 64                                      
+  sqlite-task.repository.js            |     100 |      100 |     100 |     100 |                                         
+ src/middlewares                       |   86.36 |    68.18 |   83.33 |   86.36 |                                         
+  error-handler.js                     |   86.36 |    68.18 |   83.33 |   86.36 | 15-19,53-56                             
+ src/routes                            |     100 |      100 |     100 |     100 |                                         
+  tasks.routes.js                      |     100 |      100 |     100 |     100 |                                         
+ src/services                          |     100 |      100 |     100 |     100 |                                         
+  task.service.js                      |     100 |      100 |     100 |     100 |                                         
+ src/validators                        |   98.51 |       95 |     100 |   98.51 |                                         
+  task.validator.js                    |   98.51 |       95 |     100 |   98.51 | 54,58                                   
+---------------------------------------|---------|----------|---------|---------|-----------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.88% ( 1028/1061 )
+Branches     : 93.54% ( 203/217 )
+Functions    : 89.18% ( 66/74 )
+Lines        : 96.88% ( 1028/1061 )
+================================================================================
+
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+Snapshots:   0 total
+Time:        2.375 s
+Ran all test suites.
+Test results written to: reports/jest-results.json
+[código de salida: 0]
+
+$ ls -la data/   # después de la ejecución
+drwxrwxr-x  2 jorge jorge 4096 dic  6 11:56 .
+drwxrwxr-x 11 jorge jorge 4096 dic  6 12:12 ..
+-rw-rw-r--  1 jorge jorge    0 dic  6 10:39 .gitkeep
+
+## 2. Métricas calculadas a partir del informe de la reejecución
+
+$ npm run metrics
+MÉTRICAS DE PRUEBA — task-manager-qa
+Informe de Jest: ejecución iniciada el 2026-12-06T17:12:42.181Z
+
+1. CASOS DEL CATÁLOGO ACADÉMICO
+ID     Tipo          Pruebas  Aprobadas  Fallidas  Omitidas  Ejecutado  Resultado
+-----  ------------  -------  ---------  --------  --------  ---------  ---------
+CP-01  Positivo      2        2          0         0         Sí         Aprobado 
+CP-02  Positivo      1        1          0         0         Sí         Aprobado 
+CP-03  Positivo      1        1          0         0         Sí         Aprobado 
+CP-04  Positivo      1        1          0         0         Sí         Aprobado 
+CP-05  Positivo      1        1          0         0         Sí         Aprobado 
+CP-06  Negativo      7        7          0         0         Sí         Aprobado 
+CP-07  Límite        9        9          0         0         Sí         Aprobado 
+CP-08  Negativo      6        6          0         0         Sí         Aprobado 
+CP-09  Negativo      3        3          0         0         Sí         Aprobado 
+CP-10  Negativo      4        4          0         0         Sí         Aprobado 
+CP-11  Recuperación  1        1          0         0         Sí         Aprobado 
+CP-12  Recuperación  1        1          0         0         Sí         Aprobado 
+CP-13  Recuperación  1        1          0         0         Sí         Aprobado 
+
+F-01 Tasa de ejecución ........ 13/13 = 100,00 %
+F-02 Casos aprobados .......... 13/13 = 100,00 %
+     Positivos aprobados ...... 5/5
+     Negativos/límite aprob. .. 5/5
+     Recuperación aprobados ... 3/3 = 100,00 %
+     Operaciones básicas (CP-01 a CP-05) aprobadas: 5/5
+
+2. VERIFICACIONES ARQUITECTÓNICAS (VA)
+ID     Pruebas  Aprobadas  Fallidas  Omitidas  Resultado
+-----  -------  ---------  --------  --------  ---------
+VA-01  10       10         0         0         Aprobado 
+VA-02  10       10         0         0         Aprobado 
+VA-03  7        7          0         0         Aprobado 
+VA-04  1        1          0         0         Aprobado 
+VA-05  5        5          0         0         Aprobado 
+VA-06  18       18         0         0         Aprobado 
+     Aprobadas: 6/6
+
+3. VERIFICACIONES COMPLEMENTARIAS DE FIABILIDAD (VF)
+ID     Pruebas  Aprobadas  Fallidas  Omitidas  Resultado
+-----  -------  ---------  --------  --------  ---------
+VF-01  14       14         0         0         Aprobado 
+VF-02  1        1          0         0         Aprobado 
+VF-03  10       10         0         0         Aprobado 
+     Aprobadas: 3/3
+
+4. COBERTURA DE REQUISITOS (F-03)
+F-03 Requisitos con evidencia automatizada: 14/15 = 93,33 %
+     Sin evidencia automatizada: RNF-08 (verificación manual)
+
+5. TOTALES DE JEST (dato descriptivo, incluye variantes parametrizadas)
+     Suites: 12 (aprobadas: 12, fallidas: 0)
+     Pruebas: 114 (aprobadas: 114, fallidas: 0, omitidas: 0)
+     Pruebas sin identificador CP/VA/VF: 0
+
+6. COBERTURA DE CÓDIGO (F-07)
+     Sentencias  1028/1061 = 96,88 %
+     Ramas       203/217 = 93,54 %
+     Funciones   66/74 = 89,18 %
+     Líneas      1028/1061 = 96,88 %
+
+## 3. Independencia de las pruebas: dos ejecuciones en orden aleatorio
+
+$ npm test -- --randomize
+Seed:        -1324252001
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+
+$ npm test -- --randomize
+Seed:        888009503
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+
+## 4. Repetición del diagnóstico de DEF-01 con el código corregido
+
+Mismo script que en 04-diagnostico-def-01.txt, apartado 1, ejecutado desde la raíz del proyecto:
+
+journal_mode: delete
+1. Base creada con una tarea y cerrada:    tasks.db (644)
+2. chmod 444 sobre tasks.db:               tasks.db (444)
+3. Abierta sin permiso de escritura:       tasks.db (444)
+   escritura: rechazada: Error ERR_SQLITE_ERROR errcode=8 "attempt to write a readonly database"
+   lectura:  1 tarea(s)
+4. Cerrada:                                tasks.db (444)
+5. chmod 644 sobre tasks.db:               tasks.db (644)
+6. Abierta de nuevo:                       tasks.db (644)
+   escritura: correcta
+
+## 5. Comprobación del servidor real (src/server.js no forma parte de la medición de cobertura)
+
+$ PORT=3999 DB_PATH=<tmp>/tasks.db node src/server.js &
+$ curl -s -X POST localhost:3999/api/tasks -H 'Content-Type: application/json' -d '{"title":"Tarea tras la corrección"}' -o /dev/null -w '%{http_code}\n'
+201
+$ curl -s localhost:3999/api/tasks | node -e "let s='';process.stdin.on('data',c=>s+=c).on('end',()=>console.log(JSON.parse(s).length))"   # número de tareas
+1
+$ kill -INT 91406   # equivalente a Ctrl+C
+[código de salida del servidor: 0]
+$ cat servidor.log   # salida del servidor
+API de tareas escuchando en http://localhost:3999 (entorno: development, proveedor: sqlite, base de datos: <tmp>/tasks.db)
+Señal SIGINT recibida: cerrando el servidor...
+Servidor detenido y base de datos cerrada.
+$ ls <tmp>   # archivos tras el cierre
+tasks.db
+$ node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync(process.argv[1],{readOnly:true});console.log(d.prepare('PRAGMA journal_mode').get().journal_mode);d.close()" <tmp>/tasks.db
+delete
+
+## 6. Resultado
+
+- Suite completa: 12/12 suites y 114/114 pruebas aprobadas (código de salida 0).
+- Catálogo: 13/13 casos ejecutados y aprobados; recuperación 3/3. VA 6/6 y VF 3/3.
+- CP-13 se aprueba: tras restaurar el permiso, POST /api/tasks responde 201. CP-12 sigue aprobado, así
+  que el diario de reversión conserva el descarte de la transacción interrumpida.
+- Ninguna otra prueba cambia de resultado (sin regresiones), también en orden aleatorio.
+- Con el código corregido, abrir la base sin permiso de escritura no deja archivos auxiliares.
+- data/ contiene solo .gitkeep antes y después.
+- DEF-01 pasa a estado cerrado en defectos.md.

@@ -50,12 +50,16 @@ export function closeDatabase(db) {
 
 /**
  * Configuración por conexión (no modifica el contenido de la base de datos):
- * - WAL: los lectores no bloquean a los escritores; las transacciones interrumpidas se descartan.
+ * - journal_mode = DELETE (diario de reversión): una transacción interrumpida se descarta al
+ *   reabrir la base, y abrir un archivo sin permiso de escritura no crea archivos auxiliares.
+ *   En modo WAL, SQLite crea -wal y -shm con los permisos de la base y, si esta no admite
+ *   escritura, no los elimina al cerrar, lo que impedía recuperar la escritura al restaurar el
+ *   permiso del archivo (DEF-01, docs/defectos.md).
  * - synchronous = FULL: prioriza la durabilidad de cada transacción confirmada frente al rendimiento.
  * - busy_timeout: espera hasta 5 s si otra conexión mantiene un bloqueo.
  */
 function configureConnection(db, inMemory) {
-  if (!inMemory) db.exec('PRAGMA journal_mode = WAL;');
+  if (!inMemory) db.exec('PRAGMA journal_mode = DELETE;');
   db.exec('PRAGMA synchronous = FULL;');
   db.exec('PRAGMA busy_timeout = 5000;');
 }
