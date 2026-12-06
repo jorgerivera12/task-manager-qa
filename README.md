@@ -47,6 +47,81 @@ Para personalizarla, copie `.env.example` como `.env`:
 
 La base de datos generada en `data/` no se versiona.
 
+## Instalación y ejecución
+
+```bash
+git clone https://github.com/jorgerivera12/task-manager-qa.git
+cd task-manager-qa
+nvm use          # selecciona Node.js 24 según .nvmrc
+npm ci           # instala las versiones exactas de package-lock.json
+npm start        # inicia la API en http://localhost:3000
+```
+
+Al iniciar, la aplicación crea `data/tasks.db` y su esquema si no existen. El servidor se detiene con `Ctrl+C`: deja de aceptar conexiones y cierra la base de datos de forma ordenada.
+
+Para desarrollo, `npm run dev` reinicia el servidor al modificar el código.
+
+## API
+
+Todas las rutas reciben y devuelven JSON.
+
+| Método | Ruta | Descripción | Respuesta correcta | Errores |
+|---|---|---|---|---|
+| `POST` | `/api/tasks` | Crea una tarea (`title` obligatorio, `description` opcional). | `201` + tarea | `400`, `500` |
+| `GET` | `/api/tasks` | Lista las tareas en orden de creación. Filtro opcional `?status=`. | `200` + lista | `400` |
+| `GET` | `/api/tasks/:id` | Obtiene una tarea. | `200` + tarea | `404` |
+| `PATCH` | `/api/tasks/:id/status` | Cambia el estado (`pending`, `in_progress` o `completed`). | `200` + tarea | `400`, `404`, `500` |
+| `DELETE` | `/api/tasks/:id` | Elimina una tarea. | `204` | `404`, `500` |
+
+**Reglas de validación:**
+
+- `title`: texto de 3 a 100 caracteres, sin contar los espacios laterales.
+- `description`: texto opcional de hasta 500 caracteres.
+- No se admiten campos adicionales.
+
+**Formato de error:**
+
+```json
+{ "error": { "code": "VALIDATION_ERROR", "message": "Los datos de la tarea no son válidos.", "details": [{ "field": "title", "message": "..." }] } }
+```
+
+| Código | HTTP | Situación |
+|---|---|---|
+| `VALIDATION_ERROR` | 400 | Datos de entrada inválidos. |
+| `INVALID_JSON` | 400 | Cuerpo que no es JSON válido. |
+| `NOT_FOUND` | 404 | La tarea no existe. |
+| `ROUTE_NOT_FOUND` | 404 | La ruta no existe. |
+| `DATA_INTEGRITY_ERROR` | 409 | Restricción de integridad violada en el almacenamiento. |
+| `PAYLOAD_TOO_LARGE` | 413 | Cuerpo mayor de 10 KB. |
+| `PERSISTENCE_ERROR` | 500 | El almacenamiento no pudo completar la operación. |
+| `INTERNAL_ERROR` | 500 | Error no previsto. |
+
+**Ejemplos:**
+
+```bash
+curl -X POST http://localhost:3000/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Preparar informe","description":"Redactar el apartado de métricas"}'
+
+curl http://localhost:3000/api/tasks?status=pending
+
+curl -X PATCH http://localhost:3000/api/tasks/<id>/status \
+  -H "Content-Type: application/json" \
+  -d '{"status":"completed"}'
+
+curl -X DELETE http://localhost:3000/api/tasks/<id>
+```
+
+## Arquitectura
+
+```text
+routes → controllers → services → contracts (TaskRepository) ← infrastructure/persistence/sqlite
+                                                                 ▲
+                         container.js (único punto de composición) → repository.factory
+```
+
+La lógica de negocio depende del contrato `TaskRepository` y no del motor de base de datos. La implementación SQLite está aislada en `src/infrastructure/persistence/sqlite/`, y el proveedor se selecciona con `DB_PROVIDER` a través de la factory. El detalle está en [docs/arquitectura.md](docs/arquitectura.md).
+
 ## Documentación de calidad
 
 | Documento | Contenido |

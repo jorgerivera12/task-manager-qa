@@ -38,8 +38,13 @@ Este documento describe la arquitectura de `task-manager-qa` y las decisiones qu
 | `contracts/task.repository.js` | Contrato abstracto del repositorio y verificación de implementaciones (`assertTaskRepository`). |
 | `infrastructure/persistence/sqlite/` | Todo lo específico de SQLite: conexión, esquema, sentencias SQL, adaptador y traducción de errores. |
 | `infrastructure/persistence/repository.factory.js` | Seleccionar y construir el repositorio según `DB_PROVIDER`. |
-| `validators/`, `services/`, `controllers/`, `routes/`, `middlewares/` | Validación de entradas, reglas de negocio, traducción entre HTTP y el servicio, enrutamiento y manejo centralizado de errores. Se incorporan con la API REST. |
-| `container.js`, `app.js`, `server.js` | Composición de dependencias (único punto), construcción de la aplicación Express, arranque y cierre ordenado. Se incorporan con la API REST. |
+| `validators/task.validator.js` | Validar y normalizar las entradas. Rechaza campos desconocidos y cuenta las longitudes en caracteres Unicode (*code points*), igual que `length()` de SQLite. |
+| `services/task.service.js` | Reglas de negocio: construir la tarea (identificador, estado inicial y fechas) y lanzar `NotFoundError`. Recibe el repositorio, el generador de identificadores y el reloj por el constructor. |
+| `controllers/task.controller.js`, `routes/tasks.routes.js` | Traducir entre HTTP y el servicio, y declarar las rutas. |
+| `middlewares/error-handler.js` | Convertir cualquier error en una respuesta `{ error: { code, message, details? } }` y registrar en el servidor la causa interna de los errores 5xx. |
+| `container.js` | Raíz de composición: único módulo que invoca la factory. Admite inyectar un repositorio alternativo (por ejemplo, en memoria para las pruebas). |
+| `app.js` | `createApp({ taskService })`: construye la aplicación Express sin abrir puertos. |
+| `server.js` | Cargar la configuración, componer la aplicación, escuchar y cerrar de forma ordenada ante `SIGINT` o `SIGTERM`. |
 
 ## 3. Reglas de dependencia
 

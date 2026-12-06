@@ -1,0 +1,124 @@
+# Evidencia 02 — Smoke test de la API REST (Etapa 5)
+# Fecha: 2026-12-06T11:50:30-05:00 | Node v24.23.0 | SQLite 3.54.1
+# Verificación previa sobre el servidor real (npm start, configuración por defecto).
+# No sustituye la ejecución formal de los casos de prueba.
+
+## 1. Inspección de dependencias de la API
+
+$ grep -rnE "from '.*(infrastructure|node:sqlite)" src/services src/controllers src/routes src/validators src/middlewares src/app.js
+(sin resultados)
+
+$ grep -rn "createTaskRepository\|repository.factory" src/ --include=*.js | grep -v '^src/infrastructure/'   # único punto de composición
+src/container.js:8:import { createTaskRepository } from './infrastructure/persistence/repository.factory.js';
+src/container.js:32:  const repository = taskRepository ?? (await createTaskRepository(config));
+
+$ grep -n "^import" src/services/task.service.js   # dependencias del servicio
+8:import { randomUUID } from 'node:crypto';
+9:import { DEFAULT_TASK_STATUS } from '../constants/task-status.js';
+10:import { assertTaskRepository } from '../contracts/task.repository.js';
+11:import { NotFoundError } from '../errors/app-error.js';
+12:import { validateCreateTaskInput, validateStatusInput, validateTaskFilters } from '../validators/task.validator.js';
+
+## 2. Ejecución
+
+$ rm -f data/tasks.db*   # se parte de una base inexistente para verificar su creación automática
+$ bash smoke-api.sh <proyecto>
+
+## Arranque 1: npm start (configuración por defecto)
+$ curl -X POST /api/tasks -d '{"title":"Preparar informe","description":"Redactar el apartado de métricas"}'
+{"id":"c64948d5-b337-4c59-b339-ec3182a570a8","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"pending","createdAt":"2026-12-06T16:50:11.080Z","updatedAt":"2026-12-06T16:50:11.080Z"}
+HTTP 201
+
+$ curl -X POST /api/tasks -d '{"title":"🙂🙂🙂"}'
+{"id":"3cf45a45-285c-431b-9803-3ad4cf1f5579","title":"🙂🙂🙂","description":null,"status":"pending","createdAt":"2026-12-06T16:50:11.165Z","updatedAt":"2026-12-06T16:50:11.165Z"}
+HTTP 201
+
+$ curl -X POST /api/tasks -d '{"title":"ab"}'
+{"error":{"code":"VALIDATION_ERROR","message":"Los datos de la tarea no son válidos.","details":[{"field":"title","message":"El título debe tener entre 3 y 100 caracteres, sin contar los espacios laterales."}]}}
+HTTP 400
+
+$ curl -X POST /api/tasks -d '{"title":"Tarea","status":"completed"}'
+{"error":{"code":"VALIDATION_ERROR","message":"Los datos de la tarea no son válidos.","details":[{"field":"status","message":"Campo no permitido."}]}}
+HTTP 400
+
+$ curl -X GET /api/tasks
+[{"id":"c64948d5-b337-4c59-b339-ec3182a570a8","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"pending","createdAt":"2026-12-06T16:50:11.080Z","updatedAt":"2026-12-06T16:50:11.080Z"},{"id":"3cf45a45-285c-431b-9803-3ad4cf1f5579","title":"🙂🙂🙂","description":null,"status":"pending","createdAt":"2026-12-06T16:50:11.165Z","updatedAt":"2026-12-06T16:50:11.165Z"}]
+HTTP 200
+
+$ curl -X GET /api/tasks/c64948d5-b337-4c59-b339-ec3182a570a8
+{"id":"c64948d5-b337-4c59-b339-ec3182a570a8","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"pending","createdAt":"2026-12-06T16:50:11.080Z","updatedAt":"2026-12-06T16:50:11.080Z"}
+HTTP 200
+
+$ curl -X PATCH /api/tasks/c64948d5-b337-4c59-b339-ec3182a570a8/status -d '{"status":"in_progress"}'
+{"id":"c64948d5-b337-4c59-b339-ec3182a570a8","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"in_progress","createdAt":"2026-12-06T16:50:11.080Z","updatedAt":"2026-12-06T16:50:11.305Z"}
+HTTP 200
+
+$ curl -X GET /api/tasks?status=in_progress
+[{"id":"c64948d5-b337-4c59-b339-ec3182a570a8","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"in_progress","createdAt":"2026-12-06T16:50:11.080Z","updatedAt":"2026-12-06T16:50:11.305Z"}]
+HTTP 200
+
+$ curl -X GET /api/tasks?status=archived
+{"error":{"code":"VALIDATION_ERROR","message":"Los filtros de consulta no son válidos.","details":[{"field":"status","message":"El estado debe ser uno de: pending, in_progress, completed."}]}}
+HTTP 400
+
+$ curl -X PATCH /api/tasks/c64948d5-b337-4c59-b339-ec3182a570a8/status -d '{"status":"done"}'
+{"error":{"code":"VALIDATION_ERROR","message":"Los datos de la tarea no son válidos.","details":[{"field":"status","message":"El estado debe ser uno de: pending, in_progress, completed."}]}}
+HTTP 400
+
+$ curl -X DELETE /api/tasks/3cf45a45-285c-431b-9803-3ad4cf1f5579
+
+HTTP 204
+
+$ curl -X GET /api/tasks/3cf45a45-285c-431b-9803-3ad4cf1f5579
+{"error":{"code":"NOT_FOUND","message":"No existe una tarea con el identificador indicado.","details":{"id":"3cf45a45-285c-431b-9803-3ad4cf1f5579"}}}
+HTTP 404
+
+$ curl -X DELETE /api/tasks/3cf45a45-285c-431b-9803-3ad4cf1f5579
+{"error":{"code":"NOT_FOUND","message":"No existe una tarea con el identificador indicado.","details":{"id":"3cf45a45-285c-431b-9803-3ad4cf1f5579"}}}
+HTTP 404
+
+$ curl -X POST /api/tasks -d '{"title": "sin cerrar"'
+{"error":{"code":"INVALID_JSON","message":"El cuerpo de la petición no es un JSON válido."}}
+HTTP 400
+
+$ curl -X POST /api/tasks -d '["no es un objeto"]'
+{"error":{"code":"VALIDATION_ERROR","message":"El cuerpo de la petición debe ser un objeto JSON.","details":[{"field":"body","message":"Se esperaba un objeto JSON."}]}}
+HTTP 400
+
+$ curl -X GET /api/desconocida
+{"error":{"code":"ROUTE_NOT_FOUND","message":"No existe la ruta GET /api/desconocida."}}
+HTTP 404
+
+## Cierre con SIGINT
+[1]+  Interrupción           npm start >> "$LOG" 2>&1
+(código de salida de npm start: 130)
+
+## Arranque 2: la tarea confirmada persiste tras el reinicio
+$ curl -X GET /api/tasks
+[{"id":"c64948d5-b337-4c59-b339-ec3182a570a8","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"in_progress","createdAt":"2026-12-06T16:50:11.080Z","updatedAt":"2026-12-06T16:50:11.305Z"}]
+HTTP 200
+
+[1]+  Interrupción           npm start >> "$LOG" 2>&1
+(código de salida de npm start: 130)
+
+## Registro del servidor (salida de npm start)
+.env not found. Continuing without it.
+API de tareas escuchando en http://localhost:3000 (entorno: development, proveedor: sqlite, base de datos: data/tasks.db)
+Señal SIGINT recibida: cerrando el servidor...
+Servidor detenido y base de datos cerrada.
+.env not found. Continuing without it.
+API de tareas escuchando en http://localhost:3000 (entorno: development, proveedor: sqlite, base de datos: data/tasks.db)
+Señal SIGINT recibida: cerrando el servidor...
+Servidor detenido y base de datos cerrada.
+
+## 3. Estado posterior
+
+$ ls -A data/
+.gitkeep
+tasks.db
+
+$ git check-ignore -v data/tasks.db
+.gitignore:9:data/*.db	data/tasks.db
+
+$ git status --short --untracked-files=all | grep -c '\.db'   # archivos .db pendientes de versionar
+0
