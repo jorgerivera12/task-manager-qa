@@ -74,4 +74,144 @@ Observaciones:
 - npm 11 no ejecuta el script de instalación de @parcel/watcher porque no está autorizado en
   allowScripts. Es una dependencia de Jest (jest -> @jest/core -> jest-haste-map -> @parcel/watcher,
   según npm ls) que no forma parte de las dependencias de producción, y la suite se ejecuta sin errores.
-- Esta verificación se repetirá sobre la versión final del README (Etapa 9).
+- Esta verificación se repitió con todos los comandos del README final (apartado 2).
+
+## 2. Segunda verificación: todos los comandos del README final (Etapa 9)
+
+Versión clonada: cd3ea18, la última publicada. El README de la Etapa 9 solo modifica la documentación;
+los comandos que contiene son los que se ejecutan a continuación, incluidos el servidor y los ejemplos
+con curl.
+
+Intento invalidado. En un primer intento, el script de captura ejecutó "nvm use" dentro de una tubería
+(nvm use | sed), es decir, en un subproceso: no cambió el PATH del script y los comandos se ejecutaron
+con la versión por defecto de nvm (Node.js 22.23.2) en lugar de la 24. Fallaron 4 pruebas con el error
+"request for 'node:fs' is from a module not been linked", del cargador de módulos ES de Jest. Comprobé la
+causa repitiendo la suite en el mismo clon: con Node.js 24 se aprobó en 3 ejecuciones consecutivas, en 5
+ejecuciones con la caché de Jest vaciada y en 12 ejecuciones simultáneas (4 por ronda, 3 rondas), y con
+Node.js 22 falló siempre con las mismas 4 pruebas. Fue un error de mi procedimiento, no del producto ni
+del README, y repetí la verificación completa en un directorio nuevo:
+
+$ ls -A | wc -l   # directorio temporal vacío
+0
+
+$ git clone https://github.com/jorgerivera12/task-manager-qa.git && cd task-manager-qa
+[código de salida: 0]
+
+$ git log --oneline -1
+cd3ea18 docs: add test results, quality metrics and residual risks
+
+$ nvm use
+[código de salida: 0]
+Found '<tmp>/task-manager-qa/.nvmrc' with version <24>
+Now using node v24.23.0 (npm v11.21.3)
+
+$ node --version && npm --version
+v24.23.0
+11.21.3
+
+$ npm ci
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+added 361 packages, and audited 362 packages in 4s
+18 moderate severity vulnerabilities
+[código de salida: 0]
+
+$ npm test
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+[código de salida: 0]
+
+$ npm run test:coverage
+Statements   : 96.88% ( 1028/1061 )
+Branches     : 93.54% ( 203/217 )
+Functions    : 89.18% ( 66/74 )
+Lines        : 96.88% ( 1028/1061 )
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+[código de salida: 0]
+
+$ npm run test:report
+Test Suites: 12 passed, 12 total
+Tests:       114 passed, 114 total
+Test results written to: reports/jest-results.json
+[código de salida: 0]
+
+$ npm run metrics
+F-01 Tasa de ejecución ........ 13/13 = 100,00 %
+F-02 Casos aprobados .......... 13/13 = 100,00 %
+     Recuperación aprobados ... 3/3 = 100,00 %
+     Aprobadas: 6/6
+     Aprobadas: 3/3
+F-03 Requisitos con evidencia automatizada: 14/15 = 93,33 %
+[código de salida: 0]
+
+$ npm test -- --randomize
+Seed:        1663985139
+Tests:       114 passed, 114 total
+
+$ npm start &   # en segundo plano
+
+$ curl -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d '{"title":"Preparar informe","description":"Redactar el apartado de métricas"}'
+{"id":"637c3a41-d0b7-4649-863b-71a5f24bb9f7","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"pending","createdAt":"2026-12-06T17:32:28.332Z","updatedAt":"2026-12-06T17:32:28.332Z"}
+
+$ curl "http://localhost:3000/api/tasks?status=pending"
+[{"id":"637c3a41-d0b7-4649-863b-71a5f24bb9f7","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"pending","createdAt":"2026-12-06T17:32:28.332Z","updatedAt":"2026-12-06T17:32:28.332Z"}]
+
+$ curl http://localhost:3000/api/tasks/<id>
+{"id":"637c3a41-d0b7-4649-863b-71a5f24bb9f7","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"pending","createdAt":"2026-12-06T17:32:28.332Z","updatedAt":"2026-12-06T17:32:28.332Z"}
+
+$ curl -X PATCH http://localhost:3000/api/tasks/<id>/status -H "Content-Type: application/json" -d '{"status":"completed"}'
+{"id":"637c3a41-d0b7-4649-863b-71a5f24bb9f7","title":"Preparar informe","description":"Redactar el apartado de métricas","status":"completed","createdAt":"2026-12-06T17:32:28.332Z","updatedAt":"2026-12-06T17:32:28.410Z"}
+
+$ curl -X DELETE http://localhost:3000/api/tasks/<id>   # se muestra el código HTTP
+204
+
+$ Ctrl+C   # señal SIGINT al grupo de procesos de npm start
+[código de salida de npm: 130 (130 = terminado por SIGINT; npm no lo trata como éxito)]
+
+$ cat servidor.log   # salida del servidor
+
+> task-manager-qa@1.0.0 start
+> node --env-file-if-exists=.env src/server.js
+
+.env not found. Continuing without it.
+API de tareas escuchando en http://localhost:3000 (entorno: development, proveedor: sqlite, base de datos: data/tasks.db)
+Señal SIGINT recibida: cerrando el servidor...
+Servidor detenido y base de datos cerrada.
+
+$ ls -A data/
+.gitkeep
+tasks.db
+
+## Observación: ejecución con una versión de Node.js no soportada (alias por defecto de nvm: 22)
+
+$ nvm use 22 && node --version
+v22.23.2
+
+$ rm -rf node_modules && npm ci
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'task-manager-qa@1.0.0',
+npm warn EBADENGINE   required: { node: '>=24.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.23.2', npm: '12.0.2' }
+[código de salida: 0]
+
+$ npm test
+      1     Received: "(node:113869) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      3     request for 'node:fs' is from a module not been linked
+      1 (node:113835) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+      1 Tests:       5 failed, 109 passed, 114 total
+[código de salida: 1]
+
+Resultado:
+- Con Node.js 24 seleccionado por "nvm use", todos los comandos del README terminan correctamente:
+  12/12 suites y 114/114 pruebas en npm test, test:coverage, test:report y en orden aleatorio; las
+  métricas coinciden con las de la reejecución; la API responde a los cinco ejemplos con curl (201, 200,
+  200, 200 y 204) y el servidor se detiene de forma ordenada con SIGINT. El código 130 de npm solo indica
+  que el proceso terminó por la señal.
+- data/tasks.db solo aparece tras "npm start", como indica el README; las pruebas no lo crean.
+
+Observación sobre la versión de Node.js: con Node.js 22, npm ci solo advierte que el motor no es
+compatible (EBADENGINE) y termina con código 0. La suite falla en 5 pruebas: las 4 del cargador de
+módulos ES de Jest y CP-12, porque el proceso hijo escribe en stderr la advertencia de SQLite
+experimental de esa versión. El campo "engines" de package.json documenta la versión requerida, pero no
+la impone. El README exige Node.js 24 (.nvmrc), y la condición C-3 y la mejora M-3 del informe de
+validación tratan este riesgo.

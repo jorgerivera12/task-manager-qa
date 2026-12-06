@@ -18,7 +18,8 @@ Todos los valores se pueden recalcular a partir de las evidencias citadas. Las m
 | Ejecución 1 | 2026-12-06 | `npm run test:report` | 11/12 | 113/114 | Falla CP-13 (DEF-01) | [03-ejecucion-1.txt](evidencias/03-ejecucion-1.txt), [resultados-ejecucion-1.json](evidencias/resultados-ejecucion-1.json) |
 | Reejecución completa | 2026-12-06 | `npm run test:report` | 12/12 | 114/114 | Todas aprobadas | [05-reejecucion.txt](evidencias/05-reejecucion.txt), [resultados-reejecucion.json](evidencias/resultados-reejecucion.json) |
 | Medición de cobertura | 2026-12-06 | `npm run test:coverage` | 12/12 | 114/114 | Umbrales superados | [06-cobertura.txt](evidencias/06-cobertura.txt) |
-| Instalación limpia | 2026-12-06 | `npm ci && npm test` en un clon nuevo | 12/12 | 114/114 | Sin errores | [07-instalacion-limpia.txt](evidencias/07-instalacion-limpia.txt) |
+| Instalación limpia | 2026-12-06 | `npm ci && npm test` en un clon nuevo | 12/12 | 114/114 | Sin errores | [07-instalacion-limpia.txt](evidencias/07-instalacion-limpia.txt), apartado 1 |
+| Instalación limpia con todos los comandos del README | 2026-12-06 | Comandos del README, incluidos el servidor y los ejemplos con `curl` | 12/12 | 114/114 | Sin errores con Node.js 24; con Node.js 22 fallan 5 pruebas | [07-instalacion-limpia.txt](evidencias/07-instalacion-limpia.txt), apartado 2 |
 
 Controles comunes a todas las ejecuciones:
 
@@ -131,7 +132,7 @@ Sobre CA-07 en la ejecución 1: incluso con DEF-01 abierto, CP-13 confirmó que 
 
 | ID | Limitación | Efecto sobre las conclusiones |
 |---|---|---|
-| L-01 | Un solo ambiente: Linux, Node.js 24.23.0 y SQLite 3.54.1. El flujo de integración continua añade un segundo ambiente Linux, pero su resultado se registrará después de publicarlo. | Los resultados no se extrapolan a Windows, macOS ni a otras versiones de Node.js. |
+| L-01 | Un solo ambiente: Linux, Node.js 24.23.0 y SQLite 3.54.1. El flujo de integración continua añade un segundo ambiente Linux, pero su resultado se registrará después de publicarlo. | Los resultados no se extrapolan a Windows, macOS ni a otras versiones de Node.js. Con Node.js 22, la suite falla en 5 pruebas, y `engines` no impide instalar con esa versión ([07](evidencias/07-instalacion-limpia.txt), apartado 2). |
 | L-02 | `node:sqlite` tiene un nivel de estabilidad 1.2 (*release candidate*) en Node.js 24. | Una actualización de Node.js podría cambiar su comportamiento; la suite permite detectarlo. |
 | L-03 | La misma persona diseñó, implementó y probó el producto. | No hay independencia entre el desarrollo y la verificación; los casos pueden compartir las suposiciones del diseño. |
 | L-04 | La recuperación se verificó con la interrupción del proceso (`SIGKILL`), permisos de archivo y un archivo dañado. | No se verificaron cortes de energía, fallos de hardware ni disco lleno. |
